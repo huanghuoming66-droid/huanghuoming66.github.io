@@ -1,6 +1,6 @@
 /* Offline assets only. Conversation requests, text and passphrases are never cached. */
 'use strict';
-const BUILD = 'a6bae1e377d8579d';
+const BUILD = 'c8f392d1f1a9c1c7';
 const SCOPE = self.registration.scope;
 const PREFIX = 'mindguard:' + encodeURIComponent(SCOPE) + ':';
 const SHELL = PREFIX + BUILD + ':shell';

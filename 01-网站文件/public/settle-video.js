@@ -59,8 +59,8 @@
     listen(close,'click',()=>{unloadPlayer('Video closed. Choose Play music below if you would like piano.');load.focus();});
     players.push({unload:unloadPlayer,isLoaded:()=>Boolean(video),disable:()=>{load.disabled=true;}});
   }
-  createPlayer({key:'relex',prefix:'mg-settle-video',title:'A moment to unwind',path:'media/relex.mp4'});
-  createPlayer({key:'notAlone',prefix:'mg-empathy-video',title:'You\'re not alone',path:'media/you-are-not-alone.mp4'});
+  createPlayer({key:'relex',prefix:'mg-settle-video',title:'A moment to unwind',path:'relex.mp4'});
+  createPlayer({key:'notAlone',prefix:'mg-empathy-video',title:'You\'re not alone',path:'you-are-not-alone.mp4'});
   if(!players.length)return;
   for(const id of ['otter-clear','otter-choose-words','otter-grounding-start','otter-grounding-stop'])listen(get(id),'click',()=>unload());
   listen(get('otter-grounding-pause'),'click',()=>{if(!quietingAudio&&panel.querySelector('.otter-grounding')?.dataset.state==='running')unload();});

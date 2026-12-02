@@ -1,5 +1,5 @@
 {
-  "version": "a6bae1e377d8579d",
+  "version": "c8f392d1f1a9c1c7",
   "assets": [
     "app.js",
     "breathing.css",
@@ -65,19 +65,19 @@
       "sha256": "c7f4d84f5519166e1703860cffa7b56da0c103d442b83f2adc54f98fb17e9995"
     },
     {
-      "path": "media/relex.mp4",
+      "path": "mindguard-gentle.mp3",
+      "bytes": 385401,
+      "sha256": "725e0358f72441a023b9d6ddc524d08962c17d32f479148221a2f816d0d9ac26"
+    },
+    {
+      "path": "relex.mp4",
       "bytes": 17143526,
       "sha256": "c895c0cbab0d72e5d0bf2edc6bcca815160655afc702a5e6d612939c8c3244fb"
     },
     {
-      "path": "media/you-are-not-alone.mp4",
+      "path": "you-are-not-alone.mp4",
       "bytes": 14840656,
       "sha256": "89e5bd09d221f7f9f05be9e822db8ecd2d41b82ff9c45c5cfa31aa3f7897c507"
-    },
-    {
-      "path": "mindguard-gentle.mp3",
-      "bytes": 385401,
-      "sha256": "725e0358f72441a023b9d6ddc524d08962c17d32f479148221a2f816d0d9ac26"
     }
   ]
 }
