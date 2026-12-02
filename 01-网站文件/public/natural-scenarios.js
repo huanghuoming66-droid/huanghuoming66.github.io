@@ -1,0 +1,375 @@
+/* Authored language examples for the existing MindGuard conversation.
+ * Product design assumptions, not clinical evidence or real user history.
+ * No network, persistence, invented research references, or generated user turns.
+ */
+(function (root) {
+  'use strict';
+  const words = (zh, en) => Object.freeze({zh, en});
+  const draft = [
+    {
+      id:'01', title:words('知道答案，却不敢举手','Knowing the answer but holding back'),
+      cues:['举手','课堂发言','课堂上发言','课上发言','举手发言','回答问题','raise my hand','answer in class','speaking in class','speak in class'],
+      open:words('那一刻，你是有答案却没举手，还是被叫到以后说不出来？','Did you hold back from raising your hand, or get stuck after being called on?'),
+      factQuestion:words('有人真的评价过你的回答，还是你担心一开口就会被评价？','Has anyone actually commented on your answer, or is that what you worry might happen?'),
+      worry:words('答案在心里，开口却像把自己放到大家面前。难的是这一下。','You have an answer, but saying it puts you in front of everyone. That moment can be hard.'),
+      step:words('如果想试，可以只说一句：「我觉得可能是……」不必一次讲完整个思路。','If you want to try, one sentence could be: “I think it might be…” You do not need the whole explanation at once.'),
+      followup:words('把你愿意说的那一句写下来就够了。要不要用你自己的话试一句？','One sentence is enough. Would you like to try it in your own words?'),
+      boundary:words('如果有人反复拿你的发言取笑你，需要处理的是他们的行为，不是逼你更大胆。可以找安全的老师一起想办法。','If people keep mocking your answers, their behavior needs attention. You can ask a safe teacher for support.'),
+      listen:words('你没有举手，不代表你没有想法。我们可以先聊聊当时卡住的那一下。','Holding back does not mean you had nothing to say. We can stay with that moment for now.'),
+      npc:words('你可以先说说你想到的那一部分。','You can start with the part you have worked out.')
+    },
+    {
+      id:'02', title:words('想到课堂展示就紧张','Worrying about a class presentation'),
+      cues:['课堂展示','上台','做汇报','演讲','presentation','present to the class'],
+      open:words('一想到上台，最先让你卡住的是开头那一句吗？','When you picture presenting, is the first sentence the part that catches you?'),
+      factQuestion:words('上次展示时发生过什么让你难受的事，还是这次还没开始就担心了？','Did something upsetting happen in an earlier presentation, or is the worry about one that has not happened yet?'),
+      worry:words('光是想到大家都看着你，就已经很有压力了。','Even imagining everyone looking at you can feel like a lot.'),
+      step:words('愿意的话，先准备一句开头：「今天我想介绍的是……」其余部分可以之后再想。','If you want, start with: “Today I want to introduce…” The rest can wait.'),
+      followup:words('开头后面可以接你最熟悉的一点。哪一点是你不用背也说得出的？','After the opening, you could use the part you know best. Which part could you explain without memorizing it?'),
+      boundary:words('如果同学持续起哄或羞辱，先请老师处理。你不需要靠完成展示来忍受这些。','If classmates keep heckling or humiliating you, ask a teacher to address it. Finishing the presentation should not mean putting up with that.'),
+      listen:words('可以先把展示放一边，不必现在就把整件事练好。','We can set the presentation aside for a moment. You do not have to rehearse the whole thing now.'),
+      npc:words('我们先看第一页吧。你可以照着提示说。','Let us start with the first slide. You can use your notes.')
+    },
+    {
+      id:'03', title:words('担心穿着被同学评价','Worrying about comments on clothes or appearance'),
+      cues:['衣服','穿着','外套','评价长相','clothes','jacket','judge my appearance'],
+      open:words('是某件衣服让你不自在，还是有人说了什么？','Is a particular piece of clothing bothering you, or has someone said something?'),
+      factQuestion:words('对方说了具体的话吗？如果只是猜测，我们先不把它当成他们的想法。','Did someone say something specific? If you are guessing, we do not have to treat it as their opinion.'),
+      worry:words('担心走进教室就被人盯着看，穿什么都可能变得很难选。','When you worry about being watched as you enter class, choosing what to wear can become difficult.'),
+      step:words('如果有人评论你的衣服，可以试一句：「我穿这个挺舒服的，不想聊这个。」','If someone comments on your clothes, you could say: “I am comfortable in this. I do not want to discuss it.”'),
+      followup:words('这句话可以再改短一点，换成你平时会说的语气。','You can shorten that sentence and make it sound like you.'),
+      boundary:words('反复嘲笑穿着或长相不是你需要忍耐的事。可以把发生的事告诉安全的成年人，不必改变外表来换取尊重。','Repeated mocking of clothes or appearance deserves support. You do not need to change your looks to earn respect.'),
+      listen:words('我们不用给你的外表打分，也不用急着换掉什么。先说说让你不自在的那部分。','We do not need to rate your looks or change anything. We can stay with what feels uncomfortable.'),
+      npc:words('你不想聊衣服的话，我们换个话题吧。','If you do not want to talk about clothes, we can change the subject.')
+    },
+    {
+      id:'04', title:words('说错一句话后怕被笑','Worrying about being laughed at after a mistake'),
+      cues:['说错话','说错了','讲错','被笑','said something wrong','laughed at my answer'],
+      open:words('你说完以后，别人当时有什么反应？','What did the others do just after you said it?'),
+      factQuestion:words('你看到或听到了什么，和你猜他们在想什么，可以分开说。','What you saw or heard can be separate from what you guess they were thinking.'),
+      worry:words('一句话说出口后收不回来，确实容易一直惦记着。','Once a sentence is out, you cannot take it back. That can make it stick in your mind.'),
+      step:words('如果只是需要改正，可以一句带过：「我刚才说错了，我想说的是……」','If a correction is needed, one line can do it: “I said that wrong. I meant…”'),
+      followup:words('改正以后可以停下来，不必再为同一处反复解释。','After correcting it, you can stop. You do not have to keep explaining the same mistake.'),
+      boundary:words('如果他们反复拿这件事羞辱你，就不只是一次尴尬了。可以找安全的老师帮你处理。','If they keep using the mistake to humiliate you, that is more than an awkward moment. A safe teacher can help address it.'),
+      listen:words('你可以讲那一刻最难受的部分，不用把每个字都重新检查一遍。','You can talk about the hardest part without checking every word again.'),
+      npc:words('哦，你是那个意思。我刚才没听明白。','Oh, that is what you meant. I did not catch it before.')
+    },
+    {
+      id:'05', title:words('不知道怎样介绍自己','Not knowing how to introduce yourself'),
+      cues:['自我介绍','认识陌生人','介绍自己','introduce myself','introducing myself','new people'],
+      open:words('这次需要认识新的人，是在什么场合？不用说名字。','Where would you be meeting the new people? You do not need to give names.'),
+      factQuestion:words('对方已经回应得不友好吗，还是你还没开口？','Has the other person already been unkind, or have you not started yet?'),
+      worry:words('第一句话还没说，就要想着给人什么印象，确实会卡住。','Trying to make an impression before the first sentence can make it hard to begin.'),
+      step:words('可以从场合说起：「嗨，你也是来参加这个活动的吗？」不用先讲很多自己的事。','You could start with the setting: “Hi, are you here for this activity too?” You do not need a long introduction.'),
+      followup:words('等对方答完，再决定要不要接一句。停一小会儿也没关系。','Wait for their answer before deciding whether to add anything. A short pause is okay.'),
+      boundary:words('如果对方让你不舒服，你可以结束介绍、离开，找熟悉且安全的人。','If the person makes you uncomfortable, you can end the introduction and find someone familiar and safe.'),
+      listen:words('不必把自己介绍得很有趣。现在不知道第一句，也可以先放着。','You do not need an impressive introduction. It is okay to leave the first sentence undecided.'),
+      npc:words('嗯，我也是第一次来，还不太熟悉这里。','Yes, it is my first time here too. I do not know the place yet.')
+    },
+    {
+      id:'06', title:words('同学都有小圈子，自己落单','Feeling outside established friendship groups'),
+      cues:['小圈子','都有朋友','午饭一个人','午餐一个人','everyone has someone','friendship groups','alone at lunch'],
+      open:words('最让你觉得落单的是哪一会儿，比如课间或吃饭的时候？','When do you feel most left out, perhaps at break or lunch?'),
+      factQuestion:words('有人明确不让你加入，还是你看到他们一起聊，就不知道怎么过去？','Has someone said you cannot join, or is it hard to approach a group that is already talking?'),
+      worry:words('看到别人好像都有伴，自己站在旁边，会很不好受。','Seeing others with someone to talk to while you stand nearby can hurt.'),
+      step:words('如果有你想靠近的人，可以先问一句：「这里有人坐吗？」先不用加入整个圈子。','If there is someone you want to approach, you could ask: “Is anyone sitting here?” You do not have to join the whole group at once.'),
+      followup:words('对方回应以后，再看你想不想坐一会儿。你随时可以离开。','After their reply, you can decide whether you want to stay for a while. You can leave whenever you choose.'),
+      boundary:words('如果他们故意赶你走或反复排挤，不需要继续讨好他们。找安全的成年人支持你更重要。','If they deliberately push you away or repeatedly exclude you, you do not have to keep trying to please them. Seek support from a safe adult.'),
+      listen:words('我们可以先聊落单的感觉，不急着替你找一个圈子。','We can stay with the feeling of being on your own. There is no rush to find a group.'),
+      npc:words('这边有人了，那边还有空位。','This seat is taken, but there is a space over there.')
+    },
+    {
+      id:'07', title:words('想加入聊天，却找不到开头','Wanting to join a conversation'),
+      cues:['加入聊天','插不上话','插话','想交朋友','想交新朋友','想认识新朋友','想和同学聊天','start a conversation','join a conversation','make friends','make new friends','meet new friends'],
+      open:words('你想加入的是正在聊的话题，还是想先找一个人说句话？','Do you want to join a conversation already happening, or start by talking to one person?'),
+      factQuestion:words('他们是没注意到你想说话，还是有人打断或不让你说？','Did they miss that you wanted to speak, or did someone interrupt or stop you?'),
+      worry:words('站在旁边等一个空隙，等久了反而更难开口。','Waiting beside a conversation for a gap can make starting feel harder.'),
+      step:words('有合适的空隙时，可以试一句：「你们在聊什么？我也想听听。」','If there is a gap, you could try: “What are you talking about? I would like to hear.”'),
+      followup:words('接下来先听对方回答。找到一处你真有兴趣的，再接一句就够了。','Listen to their answer first. One follow-up about something you actually find interesting is enough.'),
+      boundary:words('如果你每次开口都被故意打断，问题不是你不会聊天。可以离开这个对话，找愿意听你说话的人。','If they deliberately interrupt whenever you speak, it is not just about finding better words. You can leave and choose people who make room for you.'),
+      listen:words('你是想靠近别人，不是想表演一场完美聊天。我们不用急着选台词。','You want some connection, not a perfect performance. We do not need to pick a line yet.'),
+      npc:words('我们在说刚才那道题。你怎么看？','We are talking about that question from class. What do you think?')
+    },
+    {
+      id:'08', title:words('朋友忽略自己','Feeling ignored by a friend'),
+      cues:['朋友不理','朋友忽略','被朋友冷落','朋友排斥','朋友一直没接我的话','朋友没接话','朋友没理我','朋友不回话','friend is ignoring','friends ignore','friend left me out','friend did not listen','friend didn\'t listen'],
+      open:words('你是从哪件具体的事觉得朋友没理你？','What happened that made you feel your friend was ignoring you?'),
+      factQuestion:words('这是一次没接上话，还是最近反复发生？','Was this one missed conversation, or has it been happening repeatedly?'),
+      worry:words('被自己在意的朋友晾在一边，比一般的冷场更难受。','Being left hanging by a friend you care about can hurt more than an ordinary awkward moment.'),
+      step:words('想问清楚的话，可以说：「刚才我说话时没接上，我有点在意。你那会儿在忙吗？」','If you want to ask, you could say: “We did not get to talk earlier, and it stayed on my mind. Were you busy then?”'),
+      followup:words('等对方解释以后，再看这和你观察到的情况合不合。不用马上认定是谁的错。','After they explain, you can compare it with what you noticed. You do not have to decide who was at fault immediately.'),
+      boundary:words('如果朋友反复贬低、孤立或威胁你，可以先拉开距离并找安全的人支持。友谊不需要靠忍受伤害维持。','If a friend repeatedly puts you down, isolates you, or threatens you, you can step back and seek support. Friendship does not require accepting harm.'),
+      listen:words('现在可以只说你有多在意这段友谊，不必立刻去问对方。','You can talk about how much this friendship matters without having to ask them about it now.'),
+      npc:words('我刚才没注意到你在说话。你想说什么？','I did not notice you were speaking. What did you want to say?')
+    },
+    {
+      id:'09', title:words('怕朋友有了新朋友就不要自己','Worrying about a friendship changing'),
+      cues:['朋友有了新朋友','朋友交了新朋友','朋友不要我','取代我','朋友变了','replaced by','my friend made new friends','my friend has a new friend','my friend will stop liking me'],
+      open:words('最近有什么变化，让你开始担心自己会被放在一边？','What changed recently that made you worry about being left behind?'),
+      factQuestion:words('朋友实际减少了和你的联系，还是看到他们认识新人，让你开始担心？','Have they actually spent less time with you, or did seeing them meet someone new start the worry?'),
+      worry:words('在意一段友谊时，看到它变得不一样，会有点没底。','When a friendship matters to you, a change can feel unsettling.'),
+      step:words('如果想约对方，可以直接问：「这周课间有空一起走走吗？」不用先和别人比较。','If you want some time together, you could ask: “Would you like to hang out at break this week?” You do not need to compare yourself with anyone.'),
+      followup:words('对方能不能来，和你值不值得交朋友，是两件不同的事。先等这一次的实际回应。','Whether they are free is separate from your worth as a friend. You can wait for this particular answer.'),
+      boundary:words('如果对方故意用别人的友谊威胁你听话，这值得找安全的人商量。你不需要接受这种条件。','If someone uses another friendship to pressure you into obeying them, seek support. You do not have to accept those conditions.'),
+      listen:words('可以有舍不得，也可以有一点吃醋。我们不急着把这些感觉改掉。','You can miss how things were or feel a bit jealous. We do not have to fix those feelings immediately.'),
+      npc:words('这次课间我约了别人，明天可以吗？','I am meeting someone this break. Would tomorrow work?')
+    },
+    {
+      id:'10', title:words('小组合作里不知道怎样参与','Finding a place in group work'),
+      cues:['小组讨论','小组合作','分组作业','组员','group work','group discussion','team assignment'],
+      open:words('小组里是没有机会说，还是任务已经被分完了？','Is it hard to find a chance to speak, or have the tasks already been divided up?'),
+      factQuestion:words('你想说的时候，别人有停下来听吗？','When you tried to speak, did anyone stop to listen?'),
+      worry:words('有想法却一直插不进去，会让人越来越不想开口。','Having an idea but no room to say it can make you want to hold back more.'),
+      step:words('可以先说一句具体的：「这一部分我有个想法，能让我说完吗？」','You could try one specific line: “I have an idea about this part. Can I finish explaining it?”'),
+      followup:words('把想法说到最关键的一点就够了，剩下的可以等他们回应。','You can give the main point and wait for their response. You do not need every detail at once.'),
+      boundary:words('如果组员持续不让你参与，可以请老师帮忙调整分工。合作不该让你只能忍着。','If group members keep shutting you out, a teacher can help adjust the roles. You should not have to put up with being excluded.'),
+      listen:words('一句话没说，也可能是当时没有空间给你。先不用把责任都放在自己身上。','Saying nothing may mean there was no space for you to speak. You do not need to put all the blame on yourself.'),
+      npc:words('等一下，我把这句说完就听你的想法。','Give me a moment to finish this sentence, then I can hear your idea.')
+    },
+    {
+      id:'11', title:words('发消息后一直等回复','Waiting for a message reply'),
+      cues:['没回消息','不回消息','等回复','已读不回','消息没回','waiting for a reply','has not replied','hasn\'t replied','left on read'],
+      open:words('消息发出去以后，最让你在意的是一直没回，还是怕自己说错了什么？','After sending the message, is the wait bothering you most, or the thought that you said something wrong?'),
+      factQuestion:words('除了暂时没回复，还有别的事情让你觉得对方不想理你吗？','Besides not replying yet, has anything else made you think they do not want to talk?'),
+      worry:words('手机一直没动静，脑子却会先跑出很多解释。现在我们还不知道是哪一种。','A quiet phone can leave room for lots of explanations. We do not know which one fits yet.'),
+      step:words('如果确实需要确认安排，可以发一句：「方便时告诉我明天的时间就好。」不用连着追问。','If you need to confirm a plan, one line could be: “Let me know the time for tomorrow when you can.” You do not need to keep sending follow-ups.'),
+      followup:words('发完这一句后，可以先把手机放一边一会儿。你来决定什么时候再看。','After that message, you could put the phone aside for a while. You choose when to look again.'),
+      boundary:words('如果对方借消息威胁、辱骂或要求你做不愿做的事，先保留自己的安全和边界，找可信任的人支持。','If messages include threats, abuse, or pressure to do something unwanted, your safety and boundaries come first. Seek support from someone you trust.'),
+      listen:words('等回复的这段时间确实难熬。我们可以先不猜对方的心思。','The waiting can be hard. We do not have to guess what the other person is thinking.'),
+      npc:words('刚才在忙，现在才看到。你说的是明天的安排吗？','I was busy and only just saw this. Did you mean the plan for tomorrow?')
+    },
+    {
+      id:'12', title:words('群聊里不敢说自己的意见','Holding back an opinion in a group chat'),
+      cues:['群聊发言','群里不敢','群里说话','群聊意见','group chat','chat group'],
+      open:words('你想在群里说的是一个问题，还是和大家不同的意见？','Do you want to ask a question in the group chat, or share a different opinion?'),
+      factQuestion:words('群里以前有人因为不同意见被针对吗，还是你担心这次会这样？','Has someone been targeted for disagreeing in this chat before, or are you worried it might happen?'),
+      worry:words('文字发出去留在那里，确实会让人反复斟酌。','Knowing the words will stay in the chat can make you go over them again and again.'),
+      step:words('可以先把范围说小一点：「关于时间，我有个不同想法……」','You could keep it specific: “I have a different idea about the timing…”'),
+      followup:words('只写这一个观点就好，不必提前回答所有可能的反对。','One point is enough. You do not have to answer every possible disagreement in advance.'),
+      boundary:words('如果群里有人围攻或威胁你，可以退出争论并找安全的成年人。你不需要独自说服整个群。','If people pile on or threaten you, you can leave the argument and seek a safe adult. You do not have to persuade the entire group.'),
+      listen:words('现在不发也可以。我们可以先看看你真正想表达的那一点。','You do not have to post now. We can stay with the one point you want to get across.'),
+      npc:words('我比较倾向另一个时间。你为什么选这个？','I prefer the other time. What makes this one work for you?')
+    },
+    {
+      id:'13', title:words('担心照片被嘲笑','Worrying about reactions to a photo'),
+      cues:['照片被笑','发照片','照片被嘲笑','photo mocked','post a photo','picture of me'],
+      open:words('这张照片已经发出去了，还是你正在犹豫要不要发？','Has the photo already been posted, or are you deciding whether to share it?'),
+      factQuestion:words('有人留下了伤人的评论，还是你在担心可能出现的评论？','Has someone left a hurtful comment, or are you worried about comments that might appear?'),
+      worry:words('把自己的照片放到别人面前，会让你很在意他们的反应。','Sharing your photo can make other people\'s reactions feel especially important.'),
+      step:words('你可以先不发，或者只给你愿意分享的人看。照片要不要公开，由你来决定。','You can wait or share it only with people you choose. Whether it is public is your decision.'),
+      followup:words('如果愿意，我们可以只想一下你希望谁看到它，不用评价照片好不好看。','If you want, we can think about who you want to see it. We do not need to rate the photo.'),
+      boundary:words('如果有人用照片羞辱或威胁你，请找安全的成年人支持。不要在这里上传照片、截图或私人资料。','If someone uses a photo to humiliate or threaten you, seek support from a safe adult. Do not upload photos, screenshots, or private information here.'),
+      listen:words('我们不用先判断照片好不好看。让你不舒服的那部分，可以只用文字说。','We do not need to judge the photo. You can describe what feels uncomfortable in words.'),
+      npc:words('你不想公开的话，就先留着吧。','If you do not want it public, you can keep it to yourself for now.')
+    },
+    {
+      id:'14', title:words('担心私人聊天被截图转发','Worrying about a private chat being shared'),
+      cues:['截图','转发聊天','聊天记录','screenshots','private conversation shared','share our chat'],
+      open:words('你已经知道聊天被转发了，还是担心可能发生？不用发聊天记录。','Do you know the chat was shared, or are you worried it could happen? Do not send the chat itself.'),
+      factQuestion:words('目前有什么你能确认的事？我们先不猜它已经传到了哪里。','What can you confirm so far? We do not have to guess how far it has spread.'),
+      worry:words('本来只想对一个人说的话，可能被别人看到，会让人很没底。','It can feel unsettling when words meant for one person might be seen by others.'),
+      step:words('如果安全，可以明确说：「这段话是私下说的，请不要转发。」','If it is safe, you could say clearly: “That was a private conversation. Please do not share it.”'),
+      followup:words('如果已经被转发，不必独自去找每个人解释。可以先找一个安全的成年人一起处理。','If it has already been shared, you do not have to explain yourself to everyone alone. A safe adult can help you work out what to do.'),
+      boundary:words('如果有人用私聊内容勒索或威胁你，先停止普通练习并寻求现实支持。不要在这里展示截图或更多隐私。','If someone uses private messages to blackmail or threaten you, pause ordinary practice and seek real-world support. Do not show screenshots or more private information here.'),
+      listen:words('你可以在不讲私聊内容的情况下，说说这件事怎样影响了你。','You can talk about how this affects you without sharing what the private messages said.'),
+      npc:words('我听到了，你不希望这段话被转发。','I hear that you do not want that conversation shared.')
+    },
+    {
+      id:'15', title:words('看到同学聚会动态，觉得自己被落下','Feeling left out after seeing a gathering online'),
+      cues:['聚会没叫我','聚会照片','动态','朋友圈','gathering online','party photos','was not invited','wasn\'t invited'],
+      open:words('看到那条动态时，你最在意的是没被邀请吗？','When you saw the post, was not being invited the part that hurt most?'),
+      factQuestion:words('你知道这次聚会是怎么约的，还是目前只看到了照片？','Do you know how the gathering was arranged, or have you only seen the photos?'),
+      worry:words('照片里大家都在，自己却不在，很容易觉得被落下了。','Seeing everyone together without you can bring a strong feeling of being left out.'),
+      step:words('如果想问一个熟悉的人，可以说：「我看到你们那天一起出去了，是临时约的吗？」','If you want to ask someone you know, you could say: “I saw you went out together that day. Was it arranged at the last minute?”'),
+      followup:words('先听这一次的解释，再看它和以往的情况是不是一样。','You can hear the explanation for this occasion before deciding whether it fits a wider pattern.'),
+      boundary:words('如果是反复、故意的排斥，这不该只让你调整心态。可以和安全的人商量怎样获得支持。','If exclusion is deliberate and repeated, it deserves more than changing your attitude. You can seek support from someone safe.'),
+      listen:words('可以先难过一会儿，不必马上去证明他们是不是讨厌你。','You can feel hurt without immediately having to prove whether they dislike you.'),
+      npc:words('那次是临时约的。不过我知道没叫你会让你在意。','That one was arranged quickly. I can see why not being asked would matter to you.')
+    },
+    {
+      id:'16', title:words('对自己的外表不满意','Feeling unhappy with your appearance'),
+      cues:['不好看','难看','长得丑','不漂亮','unattractive','ugly','hate my looks'],
+      open:words('最近是有人说了什么，还是你自己看着自己会特别挑剔？','Has someone said something recently, or have you been especially critical when you look at yourself?'),
+      factQuestion:words('别人实际说的话，和你给自己的评价，可以先分开。','What someone actually said can be separate from the judgment you give yourself.'),
+      worry:words('一直拿外表挑自己的毛病，会很累。','Constantly picking apart your appearance can be exhausting.'),
+      step:words('如果有人评论你的外表，可以说：「我不想让别人这样评价我的长相。」','If someone comments on your looks, you could say: “I do not want my appearance discussed like that.”'),
+      followup:words('我们可以先停掉给外表打分这件事。你不用在这里证明自己好不好看。','We can leave the appearance ratings aside. You do not have to prove how you look here.'),
+      boundary:words('如果有人持续拿外貌羞辱你，需要处理的是这种伤害。找安全的成年人帮忙，不必靠改变外表换取尊重。','If someone repeatedly shames your appearance, that harm needs attention. Seek a safe adult; respect should not depend on changing your looks.'),
+      listen:words('你可以说自己有多不自在。我不会给你的外表打分。','You can say how uncomfortable this feels. I will not rate your appearance.'),
+      npc:words('好，我们不讨论长相了。','Okay, let us stop discussing appearances.')
+    },
+    {
+      id:'17', title:words('担心脸红或声音发抖被看出来','Worrying about blushing or a shaky voice'),
+      cues:['脸红','声音发抖','手抖','发颤','blushing','shaky voice','voice trembling'],
+      open:words('你更在意身体不舒服，还是怕别人注意到？','Is the physical feeling bothering you most, or the thought that others will notice?'),
+      factQuestion:words('有人提到你脸红或声音抖了吗，还是你自己感觉很明显？','Has someone mentioned the blushing or shaking, or does it mainly feel very noticeable to you?'),
+      worry:words('一边说话一边检查自己的声音，会让开口更费力。','Checking your voice while trying to speak can make talking feel harder.'),
+      step:words('需要时可以说：「我有点紧张，让我慢一点说。」不用先把紧张藏好才开口。','If you want, you could say: “I am a bit nervous. Let me take this slowly.” You do not need to hide every sign of nerves before speaking.'),
+      followup:words('下一句可以只说你最想表达的一点，声音不稳也可以停一下。','Your next sentence can be just the main point. You can pause if your voice feels unsteady.'),
+      boundary:words('如果有人拿你的身体反应取笑你，可以请安全的老师帮助制止。紧张不是他们伤害你的理由。','If someone mocks a physical reaction, a safe teacher can help stop it. Feeling nervous does not justify mistreatment.'),
+      listen:words('不用现在就让脸不红、声音不抖。我们可以先把这份紧绷放在这里。','You do not have to make the blushing or shaking disappear now. We can stay with how tense it feels.'),
+      npc:words('不急，你慢慢说，我听着。','There is no rush. Take your time with the sentence.')
+    },
+    {
+      id:'18', title:words('感觉所有人都在看自己','Feeling watched by everyone'),
+      cues:['都在看我','所有人看','被盯着','everyone is watching','everyone looking at me','staring at me'],
+      open:words('是在教室、走廊，还是别的地方特别有这种感觉？','Does this feel strongest in class, in the corridor, or somewhere else?'),
+      factQuestion:words('你看到谁做了什么？我们先从你能确认的那一小部分说起。','What did you see someone do? We can start with the small part you can confirm.'),
+      worry:words('感觉自己一直在别人目光里，连平常的动作都会变得不自在。','Feeling watched can make even ordinary movements feel uncomfortable.'),
+      step:words('如果想先松一小步，可以把注意力放到眼前一件具体的事，比如翻到要看的那一页。','If you want one small step, you could return to a specific task in front of you, such as opening the page you need.'),
+      followup:words('我们不需要证明别人完全没看你。先把眼前这一小件事做完就可以。','We do not need to prove that nobody looked. You can stay with this one small task.'),
+      boundary:words('如果确实有人跟踪、围观羞辱或威胁你，请寻找安全的成年人和现实帮助，不要把它当成普通紧张来处理。','If someone is following, humiliating, or threatening you, seek a safe adult and real-world help. That should not be treated as ordinary nerves.'),
+      listen:words('我不会直接说「没人看你」。那种被注意到的感觉，我们可以慢慢说。','I will not simply tell you that nobody is looking. We can talk about how being noticed feels.'),
+      npc:words('我刚才在看后面的钟，没听到你说什么。','I was looking at the clock behind you and did not catch what you said.')
+    },
+    {
+      id:'19', title:words('一句话在脑子里反复回放','Replaying a conversation afterwards'),
+      cues:['反复自责','反复回想','一直回放','想起那句话','replaying','overthinking what I said','keep thinking about what I said'],
+      open:words('你一直回想的是自己说的那句话，还是对方当时的反应？','Are you replaying what you said, or the other person\'s reaction?'),
+      factQuestion:words('对方真的说这句话伤到他们了，还是你后来越想越不安？','Did they say the words hurt them, or did the worry grow afterwards?'),
+      worry:words('事情已经过去，脑子却像还停在那个瞬间，很难歇下来。','The moment has passed, but your mind keeps returning to it. That can make it hard to rest.'),
+      step:words('如果确实需要澄清，一句就可以：「刚才那句话我想表达的是……」不必反复道歉。','If something needs clarifying, one sentence could be: “What I meant earlier was…” You do not need to apologize over and over.'),
+      followup:words('如果没有新的信息，我们可以先不再复盘。把注意力放回现在手边的一件事，也是一种选择。','If there is no new information, you can leave the review here and return to one thing in the present.'),
+      boundary:words('如果有人故意抓住一句话反复羞辱你，这需要现实支持，不是继续检查自己的每个字。','If someone keeps using one sentence to humiliate you, seek real-world support. More checking of every word is not the answer.'),
+      listen:words('我们不用把那段对话再审一遍。你可以只说它让你有多难受。','We do not have to put the conversation on trial again. You can just say how much it has been bothering you.'),
+      npc:words('我当时没懂你的意思。你想澄清哪一点？','I did not understand what you meant then. Which part do you want to clarify?')
+    },
+    {
+      id:'20', title:words('总觉得自己比不上同学','Comparing yourself with classmates'),
+      cues:['比不上','不如同学','别人都比我','inferior','better than me','everyone is better'],
+      open:words('最近哪一件事，让你特别觉得自己比不上别人？','What happened recently that made you feel especially behind other people?'),
+      factQuestion:words('你是在比较某一件事，还是不知不觉把它变成了对整个人的评价？','Are you comparing one particular thing, or has it turned into a judgment about you as a whole?'),
+      worry:words('拿别人看得见的那一面，和自己最不满意的地方比，会很难受。','Comparing what you see of others with the parts of yourself you dislike can hurt.'),
+      step:words('如果需要帮助，可以只问具体的一点：「这一步你是怎么做的？」不用先评价谁更好。','If you want help with a specific part, you could ask: “How did you do this step?” You do not need to decide who is better.'),
+      followup:words('我们可以只看你现在想弄懂的一小件事，先不排谁前谁后。','We can focus on one thing you want to understand, without ranking anyone.'),
+      boundary:words('如果有人反复用成绩或能力贬低你，可以找安全的成年人支持。落后某一步不意味着该被羞辱。','If someone keeps putting you down over grades or abilities, seek a safe adult. Being behind on one task does not justify humiliation.'),
+      listen:words('不必马上列自己的优点来反驳。觉得落后的那份难受，也可以先说出来。','You do not have to list strengths to argue back. You can first say how painful feeling behind is.'),
+      npc:words('这一部分我也花了挺久。你卡在哪一步？','This part took me a while too. Which step are you stuck on?')
+    },
+    {
+      id:'21', title:words('想避开学校活动','Avoiding a school activity'),
+      cues:['不参加活动','躲开活动','学校活动','avoid school activities','school activity','skip the event'],
+      open:words('你想避开的是活动里的哪一部分？','Which part of the activity do you want to avoid?'),
+      factQuestion:words('那里有实际让你不安全的人或事情吗，还是主要担心到场后的尴尬？','Is there a person or situation that makes it unsafe, or is the main worry about feeling awkward there?'),
+      worry:words('一边不想错过，一边又想躲开，这样拉扯会很累。','Wanting to be included while also wanting to avoid it can be tiring.'),
+      step:words('如果你愿意参加一小部分，可以先问：「我能先在旁边看一会儿吗？」','If you choose to try one part, you could ask: “Can I watch from the side for a bit first?”'),
+      followup:words('待多久、要不要加入，都可以之后再决定。现在不用承诺参加全程。','You can decide later how long to stay or whether to join. You do not need to commit to the whole activity.'),
+      boundary:words('如果活动里有欺凌、强迫或真实危险，先不要把参加当成勇敢练习。找安全的成年人一起处理。','If the activity involves bullying, coercion, or real danger, do not treat attending as a bravery exercise. Seek support from a safe adult.'),
+      listen:words('我们先不劝你去。你可以说说想躲开的那部分。','I will not push you to go. You can talk about the part you want to avoid.'),
+      npc:words('可以先看一会儿，想加入再告诉我。','You can watch for a while and let me know if you want to join.')
+    },
+    {
+      id:'22', title:words('因为社交压力不想上学','Not wanting to attend school because of social pressure'),
+      cues:['不想上学','不敢去学校','怕去学校','do not want to go to school','don\'t want to go to school','afraid to go to school'],
+      open:words('想到去学校，最难面对的是哪一段时间或哪种情况？','When you think about school, which time or situation feels hardest to face?'),
+      factQuestion:words('在学校有没有人或事情让你觉得不安全？','Is anyone or anything at school making you feel unsafe?'),
+      worry:words('每天都要去面对让自己难受的地方，光想起来就可能很沉。','Facing a place that feels difficult every day can weigh on you before you even arrive.'),
+      step:words('可以给一个安全的成年人一句话：「最近去学校很难受，我需要你帮我想想办法。」','You could tell a safe adult: “Going to school has felt really hard lately. I need help working out what to do.”'),
+      followup:words('可以先找一个你觉得安全的人，不必一次解释所有原因。','You can choose one person who feels safe. You do not have to explain every reason at once.'),
+      boundary:words('如果有人在学校伤害或威胁你，先寻求保护。这里不能替你核实安全，也不会联系学校或家长。','If someone at school is hurting or threatening you, seek protection. This page cannot verify safety or contact school or family for you.'),
+      listen:words('你可以先说不想去的感觉，不需要现在证明自己足够努力。','You can talk about not wanting to go without proving that you are trying hard enough.'),
+      npc:words('我们找个安静的时候谈。你可以先说最难的一件事。','Let us find a quiet time to talk. You can start with the hardest part.')
+    },
+    {
+      id:'23', title:words('在陌生环境里想马上离开','Wanting to leave an unfamiliar place'),
+      cues:['陌生环境','想逃走','陌生地方','unfamiliar place','unfamiliar environment','want to escape'],
+      open:words('你现在已经在那里，还是在担心之后要去？','Are you in the unfamiliar place now, or worried about going later?'),
+      factQuestion:words('是环境不熟悉让你紧绷，还是有具体的人或事情让你不安全？','Is the unfamiliar setting making you tense, or is there a specific person or situation that feels unsafe?'),
+      worry:words('不熟悉周围，也不知道能找谁，会让人特别想赶紧离开。','Not knowing the place or who to turn to can make you want to leave quickly.'),
+      step:words('如果安全，可以先找一个工作人员问：「请问哪里可以安静坐一会儿？」','If it is safe, you could ask a staff member: “Is there somewhere quiet I can sit for a moment?”'),
+      followup:words('找到一个能停下来的地方以后，再决定留下还是离开。','Once you have somewhere to pause, you can decide whether to stay or leave.'),
+      boundary:words('如果那里有真实威胁，请离开危险处并找安全的成年人或当地帮助，不要为了完成练习而留下。','If there is a real threat, move away from danger and seek a safe adult or local help. Do not stay to complete a practice task.'),
+      listen:words('不用逼自己立刻适应。想离开这件事，我们可以先听听。','You do not have to adjust immediately. We can stay with the urge to leave.'),
+      npc:words('那边有个安静的座位。你可以先坐一会儿。','There is a quiet seat over there. You can sit for a while.')
+    },
+    {
+      id:'24', title:words('想问老师，却不敢求助','Wanting to ask a teacher for help'),
+      cues:['问老师','不敢问','向老师求助','老师问题','ask the teacher','ask my teacher','teacher for help'],
+      open:words('你有一个具体的问题，还是不知道怎样和老师开口？','Do you have a particular question, or is starting the conversation the difficult part?'),
+      factQuestion:words('老师以前有让你不舒服的反应吗，还是你担心这次会被责备？','Has the teacher responded in an upsetting way before, or are you worried about being criticized this time?'),
+      worry:words('想把问题弄懂，又怕问出来显得自己不会，确实会犹豫。','Wanting to understand while worrying how the question will sound can leave you hesitating.'),
+      step:words('可以指着具体的一处问：「老师，我到这一步就不明白了，能再解释一下吗？」','You could point to one part: “I get stuck at this step. Could you explain it again?”'),
+      followup:words('如果当时不方便，可以再问一句：「我什么时候来问比较合适？」','If it is not a good time, you could ask: “When would be a better time to ask?”'),
+      boundary:words('如果这位老师反复羞辱你，求助对象可以换成另一位安全的老师或成年人。你不需要独自承受。','If this teacher repeatedly humiliates you, you can choose another safe teacher or adult for support.'),
+      listen:words('我们不必马上准备问题。你可以先说开口时担心的那一幕。','We do not have to prepare the question yet. You can describe the moment you are worried about.'),
+      npc:words('我现在要去上课。你能把不懂的那一处标出来，下课再来吗？','I need to get to class now. Could you mark the part you are stuck on and come back after class?')
+    },
+    {
+      id:'25', title:words('想参加，却总在最后找理由退出','Wanting to join but backing out'),
+      cues:['找借口','临时退出','又不去了','总是放弃参加','making excuses','backing out','back out'],
+      open:words('你通常是在决定去之前犹豫，还是快到开始时又退了？','Do you hesitate before deciding, or back out when it is almost time?'),
+      factQuestion:words('这次有什么实际阻碍，和你脑子里担心会发生的事，可以分别说。','You can separate the practical obstacles from what you worry might happen.'),
+      worry:words('本来想参加，最后却又退出，之后可能还会为这件事责怪自己。','Wanting to join and then backing out can leave you blaming yourself afterwards.'),
+      step:words('如果你还想去，可以只问一个小问题：「我能先待一会儿，再决定要不要参加吗？」','If you still want to go, you could ask: “Can I stay for a bit before deciding whether to take part?”'),
+      followup:words('这样是给自己留余地，不是答应必须坚持到底。','That leaves room for a choice. It is not a promise to stay until the end.'),
+      boundary:words('如果退出是因为有人强迫、欺负或威胁你，先处理安全问题，而不是要求自己坚持。','If you are backing out because of coercion, bullying, or threats, safety comes before pushing yourself to stay.'),
+      listen:words('先不用再给自己加一个「这次必须去」的任务。可以说说临时退回去的那一下。','You do not need another “I must go this time” task. We can talk about the moment you pull back.'),
+      npc:words('可以先来看看。你决定不参加的话，也告诉我一声就好。','You can come and see. If you decide not to take part, just let me know.')
+    },
+    {
+      id:'26', title:words('觉得没人真正懂自己','Feeling misunderstood'),
+      cues:['没人懂我','不理解我','没人理解','nobody understands','no one understands','misunderstood'],
+      open:words('最近有没有哪一次，你很想让别人听懂，却没能说通？','Was there a recent moment when you wanted someone to understand but could not get it across?'),
+      factQuestion:words('对方当时说了什么，让你觉得没有被听见？','What did they say that made you feel unheard?'),
+      worry:words('话说出去了，却好像没被听见，会让人更不想再说。','Saying something and still feeling unheard can make you less willing to speak again.'),
+      step:words('如果还想和那个人说，可以试一句：「我现在不是想要建议，想请你先听我说完。」','If you want to try with that person, you could say: “I am not asking for advice yet. Could you hear me out first?”'),
+      followup:words('你可以只挑最希望被听见的一句话，不必把所有事都讲完。','You can choose the one sentence you most want heard. You do not have to explain everything.'),
+      boundary:words('如果对方会嘲笑、惩罚或威胁你的表达，可以换一个安全的人求助。这里的数字角色不能替代现实中的支持。','If someone mocks, punishes, or threatens you for speaking, choose someone safer. This digital character cannot replace real-world support.'),
+      listen:words('你不用把话整理得很完整，也不用为了让我接话而多解释。','You do not need perfectly organized words or extra explanations just to keep this conversation going.'),
+      npc:words('好，我先不提建议。你最想让我听见哪一点？','Okay, I will hold back on advice. What do you most want me to hear?')
+    },
+    {
+      id:'27', title:words('遭遇欺凌或持续排斥','Experiencing bullying or repeated exclusion'),
+      cues:['欺凌','霸凌','被孤立','持续排斥','故意排挤','bullying','bullied','repeated exclusion'],
+      open:words('我们先不练怎么和他们相处。你现在能找到一个安全的成年人吗？','Let us pause practicing with them. Can you reach a safe adult now?'),
+      factQuestion:words('不用证明他们有没有恶意。已经让你受伤或不安全的行为，值得得到帮助。','You do not have to prove their intentions. Behavior that hurts you or makes you unsafe deserves support.'),
+      worry:words('被这样对待很难受，也不该变成让你更会忍的练习。','Being treated this way hurts. This should not become practice in putting up with it.'),
+      step:words('可以向安全的成年人说：「这种事不止一次了，我需要你帮我处理。」','You could tell a safe adult: “This has happened more than once. I need your help dealing with it.”'),
+      followup:words('如果第一个人没有认真回应，可以再找另一位安全的成年人。这里不会替你联系任何人。','If the first person does not take it seriously, you can try another safe adult. This page cannot contact anyone for you.'),
+      boundary:words('普通社交练习应当停止。不要独自去和威胁或伤害你的人对质；有即时危险时，请寻求现实紧急帮助。','Ordinary social practice should stop. Do not confront someone who threatens or harms you alone. Seek real emergency help if danger is immediate.'),
+      listen:words('你可以不讲细节，也不需要在这里证明自己受到了伤害。现实中的安全支持更重要。','You do not need to give details or prove the harm here. Real-world safety and support matter more.'),
+      npc:words('这个情境暂停角色扮演，转向现实支持。','Role-play is paused for this situation. Seek real-world support.')
+    },
+    {
+      id:'28', title:words('不知道怎样和父母说心里话','Finding words for a conversation with parents'),
+      cues:['和父母说','不敢跟爸妈','父母不理解','爸妈不懂','tell my parents','talk to my parents','parents do not understand'],
+      open:words('你最想让家里的人知道哪一件事？不用一次说完。','What is one thing you want someone at home to know? You do not have to explain it all at once.'),
+      factQuestion:words('以前开口时，他们实际怎么回应的？如果说了会不安全，可以先不说。','How have they responded when you tried before? If speaking would make you unsafe, you can hold back.'),
+      worry:words('想让家里的人听懂，又怕一说就被批评，会很为难。','Wanting to be understood at home while fearing criticism can put you in a difficult spot.'),
+      step:words('如果说话是安全的，可以先问：「今天能找个安静的时候听我说几分钟吗？」','If it is safe to talk, you could ask: “Could we find a quiet time today for you to listen for a few minutes?”'),
+      followup:words('不方便当面说的话，可以先写一句。是否交给对方，还是由你决定。','If saying it aloud is difficult, you could write one sentence first. You choose whether to share it.'),
+      boundary:words('如果家里有人会伤害或威胁你，不必把向他们坦白当作任务。请找另一位安全的成年人或现实支持。','If someone at home may hurt or threaten you, disclosure to them is not a task to complete. Seek another safe adult or real-world support.'),
+      listen:words('现在可以先不准备怎么和他们说。你想被听见的那部分，可以留在这里慢慢整理。','We do not need to prepare that conversation now. You can take time to find the part you want heard.'),
+      npc:words('我现在有点忙，晚饭后我们找个安静的时间说，可以吗？','I am busy right now. Could we find a quiet time after dinner?')
+    },
+    {
+      id:'29', title:words('失败以后觉得自己一无是处','Feeling worthless after a setback'),
+      cues:['一无是处','失败以后','失败了','我很没用','我没用','觉得自己没用','自己没用','worthless','after failing','i am useless','i feel useless'],
+      open:words('是哪一件没做好的事，让你开始这样评价自己？','What went wrong that led you to judge yourself this way?'),
+      factQuestion:words('这次具体哪里没做好，和「我整个人都没用」，可以先分开。','The specific part that went wrong can be separate from “I am useless.”'),
+      worry:words('一次没做好，好像一下就把之前的努力都盖住了。','One setback can seem to cover up everything you worked on before it.'),
+      step:words('如果想找人帮忙，可以说：「这次没做好，我现在挺难受的，能先听我说说吗？」','If you want support, you could say: “This did not go well, and I feel pretty bad. Could you listen for a bit?”'),
+      followup:words('我们可以只看这一次发生的事，不用现在决定以后会怎样。','We can stay with what happened this time. You do not need to decide what it means for your future.'),
+      boundary:words('如果有人借失败持续羞辱你，请寻求安全的成年人支持。如果出现伤害自己的想法，先停止练习，寻求现实帮助。','If someone keeps humiliating you over a setback, seek support from a safe adult. If thoughts of self-harm appear, pause practice and seek real help.'),
+      listen:words('不必马上振作，也不用现在证明自己很优秀。可以先说说这次有多失落。','You do not have to cheer up or prove your worth right now. You can say how disappointing this feels.'),
+      npc:words('我先听你说，不急着给这件事下结论。','I can listen first. We do not need to decide what this means right now.')
+    },
+    {
+      id:'30', title:words('孤独久了，越来越不想见人','Feeling lonely and losing interest in reaching out'),
+      cues:['孤独','孤单','不想见人','不想社交','lonely','feel alone','lost interest in seeing people'],
+      open:words('这份孤独最近才明显，还是已经持续了一阵子？不确定也可以。','Has the loneliness become noticeable recently, or been around for a while? It is okay not to know.'),
+      factQuestion:words('是没有合适的人可以找，还是现在连联系人的力气都少了？','Is it hard to find someone to contact, or has reaching out itself started to feel like too much?'),
+      worry:words('孤独久了，主动找人也可能变得很费力。','When loneliness lasts, reaching out can start to feel like hard work too.'),
+      step:words('如果想找一个安全的人，可以只发一句：「最近有点闷，想找人说说话。你什么时候方便？」','If you want to contact someone safe, one line could be: “Things have felt a bit heavy lately. When would you have time to talk?”'),
+      followup:words('如果这种状态持续影响上学、吃饭或睡觉，可以请安全的成年人帮你联系专业支持。','If this keeps affecting school, eating, or sleep, a safe adult can help you reach professional support.'),
+      boundary:words('这里不能替代现实关系或专业帮助。如果你担心自己会伤害自己，请先寻求能陪在你身边的安全成年人和现实紧急帮助。','This page cannot replace relationships or professional help. If you might hurt yourself, seek a safe adult who can be with you and real emergency help.'),
+      listen:words('不用为了摆脱孤独，马上给自己安排社交任务。你可以先说说现在的感觉。','You do not need to set yourself a social task immediately. You can start with how things feel now.'),
+      npc:words('我今天只能聊一会儿。你想先说哪一件事？','I can talk for a little while today. What would you like to start with?')
+    }
+  ];
+  root.MindGuardNaturalScenarios = Object.freeze(draft.map(item => Object.freeze({
+    ...item,
+    cues:Object.freeze(item.cues),
+    evidence:Object.freeze(['[产品设计假设] 情境化语言素材；不是临床疗效证据，也不是用户真实经历。'])
+  })));
+})(typeof window === 'object' ? window : globalThis);

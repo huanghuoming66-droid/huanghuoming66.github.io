@@ -1,0 +1,15 @@
+{
+  "name": "mindguard-github",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MindGuard web app with an environment-configured LongCat backend",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "refresh:offline": "node scripts/refresh-offline.mjs"
+  }
+}

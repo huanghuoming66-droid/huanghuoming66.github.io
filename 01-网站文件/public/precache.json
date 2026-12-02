@@ -1,0 +1,83 @@
+{
+  "version": "a6bae1e377d8579d",
+  "assets": [
+    "app.js",
+    "breathing.css",
+    "breathing.js",
+    "chat-voice.js",
+    "companion-cloud.css",
+    "companion-cloud.js",
+    "companion-guidance.css",
+    "delivery.css",
+    "delivery.js",
+    "emotion-engine.js",
+    "hero.jpg",
+    "icons/icon-192.png",
+    "icons/icon-512.png",
+    "icons/icon.svg",
+    "index.html",
+    "language-pairs.js",
+    "language.css",
+    "language.js",
+    "manifest.webmanifest",
+    "mini-music.js",
+    "mini.css",
+    "mini.js",
+    "music-dock.css",
+    "natural-layout.css",
+    "natural-scenarios.js",
+    "offline.css",
+    "offline.js",
+    "otter-avatar.webp",
+    "otter-entry.css",
+    "otter-entry.js",
+    "otter-motion.css",
+    "otter-motion.js",
+    "otter-tools.css",
+    "otter-tools.js",
+    "otter.png",
+    "prepared-safety.js",
+    "settle-video.css",
+    "settle-video.js",
+    "simulator-engine.js",
+    "simulator.css",
+    "simulator.js",
+    "style.css",
+    "voice-controller.js",
+    "welcome-arch.png",
+    "workbook-practice.js",
+    "precache.json"
+  ],
+  "media": [
+    {
+      "path": "audio/chopin-nocturne.mp3",
+      "bytes": 3205087,
+      "sha256": "f65c98447a4212afe77878771e5279f230cfe74173139721dd0fe412982058f2"
+    },
+    {
+      "path": "audio/otter-greeting.mp3",
+      "bytes": 16552,
+      "sha256": "be77b255ede71b332226a42be74d251ca55b256a4c212e3d0248aff920bd2af3"
+    },
+    {
+      "path": "audio/satie-gymnopedie.mp3",
+      "bytes": 734828,
+      "sha256": "c7f4d84f5519166e1703860cffa7b56da0c103d442b83f2adc54f98fb17e9995"
+    },
+    {
+      "path": "media/relex.mp4",
+      "bytes": 17143526,
+      "sha256": "c895c0cbab0d72e5d0bf2edc6bcca815160655afc702a5e6d612939c8c3244fb"
+    },
+    {
+      "path": "media/you-are-not-alone.mp4",
+      "bytes": 14840656,
+      "sha256": "89e5bd09d221f7f9f05be9e822db8ecd2d41b82ff9c45c5cfa31aa3f7897c507"
+    },
+    {
+      "path": "mindguard-gentle.mp3",
+      "bytes": 385401,
+      "sha256": "725e0358f72441a023b9d6ddc524d08962c17d32f479148221a2f816d0d9ac26"
+    }
+  ]
+}

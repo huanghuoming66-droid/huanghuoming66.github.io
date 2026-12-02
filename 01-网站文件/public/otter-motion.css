@@ -1,0 +1,16 @@
+.otter-home-portrait .otter-greeting{display:grid;place-items:center;position:relative;width:100%;min-width:0;min-height:0;padding:0;border:0;border-radius:48%;background:transparent;box-shadow:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transform-origin:50% 85%}
+.otter-home-portrait .otter-greeting:hover{background:transparent;border:0;box-shadow:none}
+.otter-home-portrait .otter-greeting:focus-visible{outline:3px solid #4e6a50;outline-offset:3px}
+.otter-greeting img{pointer-events:none;transform-origin:50% 85%;animation:otter-soft-breath 4.8s ease-in-out infinite;animation-play-state:paused}
+.otter-greeting[data-running="true"] img{animation-play-state:running}
+.otter-greeting.otter-hello{animation:otter-little-hello .8s ease-in-out both}
+.otter-motion-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-5px 3px 14px;color:#53614e;font-size:14px;line-height:1.5}
+.otter-motion-controls p{margin:0;font-size:14px;line-height:1.5}
+.otter-motion-controls button{flex:0 0 auto;font-size:14px;min-height:44px;padding:8px 12px;background:#f6f7ef;border-color:#b8c7ae}
+.otter-motion-status:empty{display:none}
+.otter-greeting-message{display:flex;align-items:center;gap:8px;margin:0 3px 10px}
+.otter-motion-status{margin:0;padding:8px 12px;border-radius:15px 15px 15px 4px;background:#e8eddf;color:#4e6a50;font-size:14px;line-height:1.5}
+.otter-greeting-stop{flex:0 0 auto;min-height:44px;padding:7px 10px;font-size:13px}
+@keyframes otter-soft-breath{0%,100%{transform:translateY(0) scale(1) rotate(-.3deg)}50%{transform:translateY(-3px) scale(1.012) rotate(.3deg)}}
+@keyframes otter-little-hello{0%,100%{transform:translateY(0) rotate(0)}28%{transform:translateY(-5px) rotate(-3deg)}60%{transform:translateY(-2px) rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){.otter-greeting img,.otter-greeting.otter-hello{animation:none!important;transform:none!important}}

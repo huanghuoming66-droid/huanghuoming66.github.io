@@ -1,0 +1,11 @@
+.mg-package-settings{max-width:66rem;margin:1.25rem auto 11rem;padding:1rem 1.2rem;color:#354537;background:#f7f6ed;border:1px solid #d4ddcf;border-radius:1rem;font:1rem/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
+.mg-package-settings summary{cursor:pointer;font-weight:650;min-height:2rem}
+.mg-package-settings p{margin:.7rem 0}
+.mg-package-settings .actions{display:flex;flex-wrap:wrap;gap:.65rem}
+.mg-package-settings button{font:inherit;min-height:2.75rem;border:1px solid #bdcdb8;background:#fffdf5;border-radius:.7rem;padding:.6rem .85rem;color:#354537;cursor:pointer}
+.mg-package-settings button:disabled{opacity:.6;cursor:default}
+.mg-package-settings button:focus-visible,.mg-package-settings input:focus-visible,.mg-package-settings summary:focus-visible{outline:3px solid #5c7c59;outline-offset:3px}
+.mg-package-settings form{border-top:1px solid #d4ddcf;margin-top:1rem;padding-top:1rem}
+.mg-package-settings input{display:block;width:100%;max-width:30rem;min-height:2.75rem;font:inherit;border:1px solid #aebeab;border-radius:.5rem;margin:.5rem 0;padding:.55rem;background:#fff;color:#263a2a}
+.mg-package-settings [hidden]{display:none!important}
+@media(max-width:700px){.mg-package-settings{margin:1rem 1rem 12rem;padding:1rem}.mg-package-settings .actions{display:grid}.mg-package-settings button{width:100%}}

@@ -1,0 +1,144 @@
+/* Keep the chat's existing paper/sage styling; let controls take their real height.
+   Load after companion-cloud.css and language.css. The page owns settings scroll. */
+body.chat-view:has(#cloud-view[data-session="active"]) #mini-core {
+  height: auto;
+  min-height: 100dvh;
+  overflow: visible;
+}
+body.chat-view:has(#cloud-view[data-session="active"]) main {
+  height: auto;
+}
+body.chat-view:has(#cloud-view[data-session="active"]) #companion {
+  height: auto;
+}
+#cloud-view[data-session="active"] {
+  display: block;
+}
+#cloud-view[data-session="active"] #cloud-chat {
+  flex: none;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+}
+
+/* The history may scroll, but the composer and its notices never shrink into it. */
+#cloud-view #cloud-thread {
+  flex: none;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+}
+#cloud-view #cloud-messages {
+  flex: none;
+  min-height: 7rem;
+  max-height: min(25rem, 40dvh);
+  overflow-y: auto;
+}
+#cloud-view #cloud-form {
+  position: static;
+  flex: none;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+}
+#cloud-view .companion-entry {
+  min-width: 0;
+  width: 100%;
+}
+#cloud-view #cloud-input {
+  min-height: 3.25rem;
+  max-height: 8rem;
+  overflow-y: auto;
+}
+#cloud-view #cloud-status,
+#cloud-view .cloud-connection-row,
+#cloud-view .cloud-voice-status {
+  position: static;
+  flex: none;
+  height: auto;
+  max-height: none;
+  overflow-wrap: anywhere;
+}
+#cloud-view #cloud-status {
+  margin: 10px 0 0;
+  padding: 0;
+  line-height: 1.6;
+}
+#cloud-view #cloud-status:empty { display: none; }
+
+/* Keep the privacy link on the summary row; an open details body spans both
+   columns instead of inheriting the old narrow flex item and 45% scroll box. */
+#cloud-view .cloud-chat-tools {
+  --cloud-use-space: clamp(7rem, 30vw, 9rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0 10px;
+  flex: none;
+  width: 100%;
+  max-height: none;
+  overflow: visible;
+}
+#cloud-view[data-session="active"] .cloud-chat-tools:has(.cloud-options[open]) {
+  flex: none;
+  max-height: none;
+  overflow: visible;
+}
+#cloud-view .cloud-chat-tools .cloud-options {
+  grid-column: 1;
+  grid-row: 1;
+  flex: none;
+  width: 100%;
+  min-width: 0;
+  max-height: none;
+  overflow: visible;
+}
+#cloud-view .cloud-chat-tools .cloud-options[open] {
+  grid-column: 1 / -1;
+  flex: none;
+  max-height: none;
+  overflow: visible;
+}
+#cloud-view .cloud-chat-tools .cloud-options[open] > summary {
+  padding-inline-end: calc(var(--cloud-use-space) + 10px);
+}
+#cloud-view #cloud-open-use {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  justify-self: end;
+  position: relative;
+  z-index: 1;
+  max-width: var(--cloud-use-space);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#cloud-view .cloud-options .cloud-context,
+#cloud-view .cloud-options .companion-voice,
+#cloud-view #cloud-library {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+}
+#cloud-view .cloud-options summary,
+#cloud-view .cloud-options label,
+#cloud-view .cloud-options p {
+  overflow-wrap: anywhere;
+}
+
+/* Let bilingual labels keep language.css's smaller translation beneath English. */
+@media (max-width: 480px) {
+  #cloud-view .companion-entry {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+  #cloud-view #cloud-input { grid-column: 1 / -1; }
+  #cloud-view #cloud-mic { grid-column: 1; justify-self: start; }
+  #cloud-view #cloud-send { grid-column: 2; }
+}

@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf5eb"><meta name="robots" content="noindex,nofollow">
+<meta name="description" content="MindGuard: a research prototype. Express, chat, or practise fictional social conversations at your pace.">
+<title>MindGuard · Take a breath. You are not alone.</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="breathing.css"><link rel="stylesheet" href="mini.css"><link rel="stylesheet" href="simulator.css"><link rel="stylesheet" href="otter-tools.css"><link rel="stylesheet" href="otter-entry.css"><link rel="stylesheet" href="otter-motion.css"><link rel="stylesheet" href="delivery.css">
+<link rel="stylesheet" href="music-dock.css"><link rel="stylesheet" href="settle-video.css">
+<link rel="stylesheet" href="companion-cloud.css"><link rel="stylesheet" href="language.css"><link rel="stylesheet" href="natural-layout.css">
+<script>window.MindGuardUseAI=true;window.MindGuardProviderLabel="龙猫 LongCat";window.MindGuardProviderPolicy="https://longcat.chat/platform/";</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/icon-192.png"><link rel="stylesheet" href="offline.css"></head>
+<body>
+<section class="welcome" id="mini-welcome" aria-labelledby="welcome-title">
+  <header class="welcome-header"><div class="welcome-brand" aria-label="MindGuard"><span aria-hidden="true">m</span>MindGuard</div><label class="mg-language-control" data-language-control><span>Language</span><select id="welcome-language" data-language-mode aria-label="Display language"><option value="en">English</option><option value="zh">中文</option><option value="dual">English + 中文</option></select></label><button type="button" id="mini-welcome-help" class="welcome-help">Get help now</button></header>
+  <div class="welcome-landscape"><img src="welcome-arch.png" alt="A warm sunlit archway opens onto a stone path, flowers, and rolling green hills." width="1448" height="1086" fetchpriority="high"></div>
+  <div class="welcome-copy">
+    <p class="welcome-eyebrow">A LITTLE SPACE FOR YOU</p>
+    <h1 id="welcome-title" tabindex="-1">Take a breath,<br><em>You are not alone</em></h1>
+    <p class="welcome-note">Take your time. You can write it down,<br>think it through, or prepare to reach out.</p>
+    <button type="button" class="primary welcome-enter" id="mini-enter">Enter MindGuard</button>
+    <!--wechat-account-->
+    <p class="welcome-choice">Soft piano starts inside. You can pause anytime.</p>
+  </div>
+  <div class="welcome-foot"><p>A space for ages 13–15</p><p>Use made-up examples. AI availability is shown inside. No live counselling.</p><button type="button" class="text-button" id="mini-welcome-privacy">Privacy and your choices</button></div>
+</section>
+<div id="mini-core" hidden inert>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="brand" href="#express" aria-label="MindGuard home"><span aria-hidden="true">m</span>MindGuard</a><label class="mg-language-control" data-language-control><span>Language</span><select id="page-language" data-language-mode aria-label="Display language"><option value="en">English</option><option value="zh">中文</option><option value="dual">English + 中文</option></select></label><button class="help-link" type="button" data-view="safety">Get help now</button></header>
+<audio id="mg-breath-audio" src="mindguard-gentle.mp3" preload="none" loop></audio>
+<main id="main" tabindex="-1">
+
+<p class="mini-demo-note" hidden>A support prototype for ages 13–15. Use made-up examples.</p>
+
+<section class="panel sim-panel" data-panel="simulator" hidden aria-labelledby="simulator-title">
+  <div class="sim-heading"><p class="eyebrow">PRACTISE TOGETHER</p><h2 id="simulator-title" tabindex="-1">Choose a conversation.</h2><p>Pick a situation, then practise with Otter.</p><span class="demo-tag">Fictional practice · Online AI conversation</span></div>
+  <div class="sim-toolbar" aria-label="Practice controls"><span id="sim-state">You choose the starting point.</span><div><button id="sim-pause" disabled>Pause</button><button id="sim-exit">Exit practice</button></div></div>
+  <div id="sim-setup">
+    <fieldset class="sim-fieldset"><legend>What would you like to practise?</legend><div id="sim-scenarios" class="scenario-grid"></div></fieldset>
+    <fieldset class="sim-fieldset" hidden><legend>How would you like them to respond?</legend><div id="sim-levels" class="level-options"></div></fieldset>
+    <div class="sim-invitation"><span class="sim-arch" aria-hidden="true"></span><div><h3 id="sim-setting-title"></h3><p id="sim-setting"></p></div></div>
+    <div class="card sim-consent"><h3>Before we begin</h3><p>Use made-up details. Your choice prepares a draft in Chat. Read the use and privacy notice and decide whether to start. Otter can misunderstand you; this is not treatment and no one monitors it live.</p><label class="check"><input type="checkbox" id="sim-consent">I choose to prepare this fictional conversation. Nothing is sent yet.</label><button id="sim-begin" class="primary" disabled>Open practice</button></div>
+    <p id="sim-status" class="status" role="status"></p>
+  </div>
+  <div id="sim-practice" hidden>
+    <div class="sim-person"><span class="person-avatar" aria-hidden="true">a</span><div><h3 id="sim-person-name"></h3><p id="sim-person-role"></p></div><span class="demo-tag">Simulated</span></div>
+    <label class="sim-live-level" for="sim-live-level">Response style <select id="sim-live-level"><option value="friendly">Friendly</option><option value="neutral">Neutral</option><option value="challenging">Mildly challenging</option></select></label>
+    <p class="small" id="sim-context"></p>
+    <div id="sim-log" class="sim-log" role="log" aria-live="polite" aria-relevant="additions text" aria-label="Role-play conversation"></div>
+    <div id="sim-paused" class="card pause-card" hidden><h3>A pause is part of practice.</h3><p>Your words can wait here. Look around, rest your hands, or take a comfortable breath.</p><button class="primary" id="sim-resume">Continue when ready</button><button id="sim-pause-finish">Finish practice</button></div>
+    <div id="sim-safety" class="card emergency" hidden role="alert"><h3>Let's step out of the role-play.</h3><p>This demo cannot assess your safety. Reach a trusted adult who can be with you. No one is monitoring this page.</p><button class="primary" data-view="safety">See real-world help</button></div>
+    <form id="sim-form"><label for="sim-input">Your words</label><textarea id="sim-input" rows="2" maxlength="800" placeholder="Try a sentence. It doesn't need to be perfect."></textarea><div class="sim-compose-actions"><button type="button" id="sim-hints" aria-expanded="false">Need an opening?</button><button class="primary" id="sim-send" type="submit">Send reply</button></div></form>
+    <div id="sim-starters" class="sim-starters" hidden></div>
+    <details class="sim-voice"><summary>Text + voice options</summary><p class="small">Read-aloud uses your browser voice; depending on the selected voice service, reply text may be processed online. It starts only when you choose Read latest reply.</p><p>Read a reply aloud, or try a voice-style demo without using a microphone.</p><div class="actions"><button id="sim-read">Read latest reply</button><button id="sim-stop-reading">Stop audio</button><button id="sim-voice-demo">Try voice demo</button></div><div id="sim-voice-preview" hidden><p class="demo-tag">Sample transcript · Not a recording</p><label for="sim-transcript">Review or edit before using</label><textarea id="sim-transcript" rows="2" maxlength="800"></textarea><div class="actions"><button id="sim-use-transcript">Use in my draft</button><button id="sim-discard-transcript">Discard</button></div></div><hr><p class="small">Optional real microphone: your browser may send audio to its speech provider. MindGuard does not save recordings. At 13, microphone input is unavailable because guardian consent cannot be verified here. You can always type.</p><label for="sim-voice-age">Age for microphone input</label><select id="sim-voice-age"><option value="">Choose</option><option value="13">13</option><option value="14-15">14–15</option></select><label class="check"><input type="checkbox" id="sim-voice-consent">I understand my browser's speech provider may process my audio and choose to use it for this session.</label><div class="actions"><button id="sim-mic">Start microphone</button><button id="sim-mic-stop" disabled>Stop microphone</button></div><p id="sim-voice-status" class="status" role="status"></p></details>
+    <div class="sim-bottom-actions"><button id="sim-change" disabled>Change my last reply</button><button id="sim-retry">Retry this scenario</button><button id="sim-finish">Finish practice</button></div><p class="small">You can finish after any turn. There is no right length for this conversation.</p>
+  </div>
+  <div id="sim-debrief" hidden>
+    <div class="sim-finish-intro"><p class="eyebrow">AT YOUR PACE</p><h3>Practice finished.</h3><p>You can leave it here. There is nothing to score or explain.</p></div>
+    <div class="actions"><button class="primary" id="sim-again">Try this scenario again</button><button id="sim-another">Choose another scenario</button><button type="button" data-view="support">Find human support</button><button type="button" data-view="companion">Go to chat</button></div>
+  </div>
+</section>
+
+<section class="panel otter-panel" id="otter-support" data-panel="otter" hidden aria-labelledby="otter-title">
+  <div class="otter-intro">
+    <div><p class="eyebrow">YOUR MINDGUARD COMPANION</p><h2 id="otter-title" tabindex="-1">A little support,<br>right here.</h2><p>One small thing at a time. Choose what would be useful now.</p></div>
+    <img src="otter.png" alt="Your smiling MindGuard otter with a small green leaf and blue water swirls" width="1162" height="1354">
+  </div>
+  <div class="otter-controls"><span class="demo-tag">Optional support tools · No live counsellor</span><button type="button" id="otter-clear">Stop and clear</button></div>
+  <fieldset class="otter-choices"><legend>What would help right now?</legend><div><button type="button" id="otter-choose-settle" aria-pressed="false" aria-controls="otter-settle">A moment to settle</button><button type="button" id="otter-choose-words" aria-pressed="false" aria-controls="otter-words">Help me find the words</button></div></fieldset>
+  <div id="otter-settle" class="card otter-tool" hidden>
+    <p class="eyebrow">A SHORT, OPTIONAL PAUSE</p><h3>A moment to settle</h3><p>For about 30 seconds, notice your surroundings at your own pace. You can pause or stop at any point. Nothing needs to feel different afterwards.</p>
+<section class="mg-settle-video" id="mg-settle-video" aria-labelledby="mg-settle-video-title">
+      <h4 id="mg-settle-video-title">A moment to unwind</h4>
+      <p class="small">Watch at your own pace, or choose the short pause below.</p>
+      <div class="mg-settle-video-stage" id="mg-settle-video-stage">
+        <button type="button" class="mg-settle-video-load" id="mg-settle-video-load" aria-controls="mg-settle-video-stage" aria-describedby="mg-settle-video-note">
+          <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="30" fill="#fffdf8" stroke="#9db28e" stroke-width="1.5"/><path d="M27 21L43 32L27 43Z" fill="#4e6a50"/></svg>
+          <span>Load video</span>
+        </button>
+      </div>
+      <div class="mg-settle-video-actions">
+        <button type="button" id="mg-settle-video-close" hidden>Close video</button>
+        <a class="button" id="mg-settle-video-fallback" href="media/relex.mp4" target="_blank" rel="noopener" hidden>Open video</a>
+      </div>
+      <p class="small" id="mg-settle-video-note">Nothing plays automatically. Use the video controls whenever you are ready.</p>
+      <p class="mg-settle-video-status" id="mg-settle-video-status" role="status" aria-live="polite"></p>
+    </section>
+    <section class="mg-settle-video" id="mg-empathy-video" aria-labelledby="mg-empathy-video-title">
+      <h4 id="mg-empathy-video-title">You're not alone</h4>
+      <p class="small">Some of this might feel familiar. You can watch at your own pace.</p>
+      <div class="mg-settle-video-stage" id="mg-empathy-video-stage">
+        <button type="button" class="mg-settle-video-load" id="mg-empathy-video-load" aria-controls="mg-empathy-video-stage" aria-describedby="mg-empathy-video-note">
+          <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="30" fill="#fffdf8" stroke="#9db28e" stroke-width="1.5"/><path d="M27 21L43 32L27 43Z" fill="#4e6a50"/></svg>
+          <span>Load video</span>
+        </button>
+      </div>
+      <div class="mg-settle-video-actions">
+        <button type="button" id="mg-empathy-video-close" hidden>Close video</button>
+        <a class="button" id="mg-empathy-video-fallback" href="media/you-are-not-alone.mp4" target="_blank" rel="noopener" hidden>Open video</a>
+      </div>
+      <p class="small" id="mg-empathy-video-note">Nothing plays automatically. You can pause or stop at any time.</p>
+      <p class="mg-settle-video-status" id="mg-empathy-video-status" role="status" aria-live="polite"></p>
+    </section>
+    <div class="otter-grounding" data-state="idle"><span class="otter-grounding-mark" aria-hidden="true"></span><p id="otter-grounding-cue" role="status" aria-live="polite" aria-atomic="true">Ready if you would like to try.</p><span id="otter-grounding-time" aria-hidden="true">30 seconds</span></div>
+    <div class="actions"><button type="button" class="primary" id="otter-grounding-start">Start a short pause</button><button type="button" id="otter-grounding-pause" disabled>Pause</button><button type="button" id="otter-grounding-stop" disabled>Stop</button></div>
+    <p class="small">Breathe normally. There is no need to close your eyes, hold your breath, or breathe deeply. If anything feels uncomfortable, stop and choose something else.</p>
+  </div>
+  <div id="otter-words" class="card otter-tool" hidden>
+    <p class="eyebrow">START WITH ONE SENTENCE</p><h3>Help me find the words</h3><p>Make a draft you can change. For this demonstration, use fictional details and leave out names, school names and contact information.</p>
+    <form id="otter-words-form" autocomplete="off">
+      <label for="otter-situation">The situation</label><select id="otter-situation"><option value="join">Joining classmates</option><option value="teacher">Asking a teacher for help</option><option value="disagree">Sharing a different opinion</option><option value="adult">Asking a trusted adult for support</option></select>
+      <label for="otter-need">One thing you want to get across <span class="small">Optional</span></label><textarea id="otter-need" rows="2" maxlength="600" placeholder="For example: I could help with the drawing."></textarea>
+      <button class="primary" id="otter-make-draft" type="submit">Make a starting sentence</button>
+    </form>
+    <div id="otter-draft-area" hidden><label for="otter-draft">Your draft — edit it to sound like you</label><textarea id="otter-draft" rows="4" maxlength="1200"></textarea><div class="actions"><button type="button" id="otter-copy-draft">Copy my draft</button><button type="button" id="otter-select-draft">Select the text</button></div><p id="otter-copy-status" class="status" role="status"></p><p class="small">Nothing is sent automatically. You choose whether, when and with whom to share it.</p><button type="button" class="text-button" data-view="simulator">Try a fictional conversation in Practise</button></div>
+  </div>
+  <div class="otter-next"><h3>Another kind of support?</h3><div class="actions"><button type="button" data-view="companion">Talk with the companion</button><button type="button" data-view="support">Plan to ask a real person</button></div><p>For support from a person, you could choose a trusted adult, a school counsellor or a qualified professional. These tools cannot contact someone for you.</p><button type="button" class="text-button" data-view="safety">I need urgent real-world help</button></div>
+  <p id="otter-status" class="status" role="status"></p><p class="small otter-boundary">The otter is a digital character. These are optional self-help and writing tools, not treatment or a promise of improvement. Drafts stay in this page's memory until you clear them or refresh.</p>
+</section>
+
+<section class="panel" id="companion" data-panel="companion" hidden aria-labelledby="companion-title">
+  <div class="otter-companion-heading"><img src="otter.png" alt="MindGuard otter companion" width="1162" height="1354"><div><p class="eyebrow" id="companion-engine-badge">MINDGUARD OTTER · AT YOUR PACE</p><h2 id="companion-title" tabindex="-1">Talk with Otter.</h2></div></div>
+  <button type="button" id="back-to-feelings" class="text-button" hidden>Back to my feelings</button>
+  <p class="cloud-research-caption">YOUR PACE · YOUR CHOICE</p>
+  <div id="cloud-view">
+    <div class="card companion-chat" id="cloud-chat">
+      <div class="companion-toolbar"><span class="demo-tag" id="cloud-conversation-tag">Local conversation</span><div class="companion-session-actions"><button type="button" id="cloud-pause" aria-pressed="false">Pause chat</button><button type="button" id="cloud-clear">Clear and exit</button></div></div>
+      <p id="cloud-demo-note" class="cloud-demo-note small" hidden>Prepared dialogue · prewritten replies · no online AI.</p>
+      <div id="cloud-safety" class="card risk" hidden role="alert"><h3>Real-world support comes first.</h3><p>Practice is paused. A safe adult or qualified professional can help with what is happening. This page cannot check safety, alert anyone or make a referral.</p><button type="button" class="primary" data-view="safety">View real-world help</button></div>
+      <div class="companion-thread" id="cloud-thread" role="group" aria-label="Online conversation with MindGuard Otter">
+        <div class="companion-messages" id="cloud-messages" role="log" tabindex="0" aria-live="polite" aria-relevant="additions text" aria-label="Online conversation"></div>
+        <form class="companion-reply" id="cloud-form" autocomplete="off"><div class="cloud-reply-heading"><label for="cloud-input">Your reply</label><button type="button" id="cloud-demo-next" class="text-button" hidden>Use next line</button></div><div class="companion-entry"><textarea id="cloud-input" rows="1" maxlength="1500" placeholder="AI connection for ages 13–15 is not ready yet." aria-describedby="cloud-status cloud-voice-status" disabled></textarea><button type="button" id="cloud-mic" class="cloud-mic" aria-label="Speak your message" aria-pressed="false" disabled>Speak</button><button type="submit" class="primary" id="cloud-send" disabled>Send</button></div><p id="cloud-voice-status" class="small cloud-voice-status" role="status" hidden></p></form>
+      </div>
+      <div class="companion-consent" id="cloud-consent-card">
+        <p class="cloud-brief" id="cloud-brief">Otter is a digital character using authored content and local rules. Use fictional examples without private information.</p>
+        <label class="check"><input type="checkbox" id="cloud-consent" autocomplete="off"><span id="cloud-consent-copy">I have a parent or guardian's permission and agree to the use and privacy notice below.</span></label>
+        <button type="button" class="primary" id="cloud-start" disabled>Start chat</button>
+      </div>
+      <div class="cloud-connection-row" id="cloud-connection-row"><p class="cloud-connection" id="cloud-connection" role="status">AI connection for ages 13–15 is not ready yet.</p><button type="button" class="text-button" id="cloud-retry">Retry connection</button></div>
+      <p id="cloud-status" class="status" role="status"></p>
+      <div class="cloud-chat-tools"><details class="cloud-options" id="cloud-options"><summary>Options &amp; support</summary>
+      <details class="cloud-context" id="cloud-context"><summary>Chat style and optional context</summary>
+        <label for="cloud-mode">What would be useful?</label><select id="cloud-mode"><option value="support">Practical support</option><option value="listen">Just listen</option><option value="roleplay">Practise a conversation</option></select>
+        <label for="cloud-scenario">Optional situation</label><select id="cloud-scenario"><option value="">Use my own words</option><optgroup label="Fear of Negative Evaluation"><option value="01">Knowing the answer in class but being afraid to raise a hand.</option><option value="02">Fear of giving a presentation in front of the class.</option><option value="03">Worrying about classmates judging appearance or clothing.</option><option value="04">Fear of being laughed at after saying something wrong.</option><option value="05">Fear of introducing oneself to strangers.</option></optgroup><optgroup label="Peer Relationships"><option value="06">Feeling left out when classmates have their own friendship groups.</option><option value="07">Wanting to join a conversation but not knowing how.</option><option value="08">Feeling ignored or excluded by friends.</option><option value="09">Worrying that a friend will stop liking them after making new friends.</option><option value="10">Not knowing how to participate in group work.</option></optgroup><optgroup label="Online Social Anxiety"><option value="11">Constantly waiting for replies after sending messages.</option><option value="12">Being afraid to express opinions in group chats.</option><option value="13">Worrying about photos being mocked.</option><option value="14">Fear of screenshots of private conversations being shared.</option><option value="15">Feeling excluded after seeing classmates social gatherings online.</option></optgroup><optgroup label="Self-consciousness"><option value="16">Feeling unattractive.</option><option value="17">Worrying about a trembling voice or blushing.</option><option value="18">Feeling that everyone is watching.</option><option value="19">Repeatedly replaying social interactions afterwards.</option><option value="20">Feeling inferior to other classmates.</option></optgroup><optgroup label="Avoidance &amp; Anxiety"><option value="21">Avoiding school activities.</option><option value="22">Not wanting to attend school because of social anxiety.</option><option value="23">Wanting to escape unfamiliar environments.</option><option value="24">Being afraid to ask teachers questions or seek help.</option><option value="25">Wanting to participate but repeatedly making excuses to avoid activities.</option></optgroup><optgroup label="Emotional Loneliness"><option value="26">Feeling that nobody truly understands them.</option><option value="27">Experiencing bullying or peer exclusion.</option><option value="28">Finding it difficult to communicate feelings to parents.</option><option value="29">Feeling worthless after failure.</option><option value="30">Experiencing prolonged loneliness and losing motivation for real-world social interaction.</option></optgroup></select>
+        <label for="cloud-role">Practice role</label><select id="cloud-role"><option value="classmate">A classmate</option><option value="friend">A new friend</option><option value="teacher">A teacher</option><option value="group">A group participant</option><option value="newcomer">Someone joining in</option><option value="disagree">Someone who disagrees politely</option><option value="slow_reply">Someone replying slowly</option></select>
+        <label for="cloud-language">Speech language</label><select id="cloud-language"><option value="en-US">English</option><option value="zh-CN">中文</option></select>
+        <details id="cloud-library" hidden><summary>Practise by manual ID</summary><label for="cloud-branch">Path in this situation</label><select id="cloud-branch"><option value="">Choose a situation above first</option></select><p id="cloud-branch-note" class="small"></p><button type="button" id="cloud-branch-fill" disabled>Fill a reference line</button></details>
+        <p class="small">These choices provide context. You can correct Otter, choose another topic, or stop. Nothing is sent until you choose Send.</p>
+      </details>
+      <details class="companion-voice"><summary>Optional read aloud</summary><p class="small">Your browser supplies the voice and may send reply text to its voice service. Nothing plays automatically.</p><label class="check"><input type="checkbox" id="cloud-audio-consent" autocomplete="off">I choose to allow browser read aloud in this tab.</label><div class="actions"><button type="button" id="cloud-play" disabled>Read latest reply</button><button type="button" id="cloud-stop-audio" disabled>Stop audio</button></div><p class="small" id="cloud-audio-status" role="status"></p></details>
+      <div class="otter-view-shortcuts"><button type="button" data-view="otter" data-otter-tool="settle">A moment to settle</button><button type="button" data-view="support">Connect with real support</button></div>
+      <p class="small">Your choices, breaks and real-world relationships matter. You do not need to finish this conversation.</p>
+      </details><button type="button" id="cloud-open-use" class="text-button cloud-use-link">Use &amp; privacy</button></div>
+    </div>
+  </div>
+
+  <dialog id="cloud-use-dialog" class="cloud-use-dialog" aria-labelledby="cloud-use-title">
+    <div class="cloud-dialog-heading"><h2 id="cloud-use-title">Use &amp; privacy</h2><button type="button" id="cloud-close-use" autofocus>Close</button></div>
+    <p>For ages 13–15. Use made-up examples, without names, school names, contacts or private details. Ask a parent or trusted adult to review this notice with you.</p>
+    <p id="cloud-provider-notice">Chat uses the LongCat online model through your configured backend. Otter is a digital character, not a therapist or emergency service. Nobody monitors it live.</p>
+    <p id="cloud-provider-retention">Recent conversation context is sent to LongCat when you send a message. This tab keeps its own copy until cleared, refreshed or closed. Optional speech services need separate consent.</p>
+    <a id="cloud-provider-policy" target="_blank" rel="noopener noreferrer" hidden>Model service privacy policy</a>
+    <p id="cloud-limits" class="small"></p>
+    <p>Optional voice input uses your browser's speech service, which may process audio online. MindGuard does not store audio. Recognized words stay in your editable draft until you choose Send. Microphone consent is separate from chat permission, and guardian permission is not verified by this prototype.</p>
+    <p id="cloud-rate-note" class="cloud-rate-note small" role="status" hidden></p>
+      <details class="cloud-more" id="cloud-more"><summary>More about data &amp; this preview</summary>
+      <p>Chat sends the recent conversation to LongCat through your configured server. Use made-up examples without names, schools, contacts or private details. Clear, refresh or close removes this tab’s copy, but does not delete provider copies. Browser speech services may process audio or text online and need separate consent.</p>
+      <p class="small">These replies and rules have not been clinically validated. Otter can misunderstand, and cannot diagnose, treat, contact a person or assess safety.</p>
+      </details>
+    <button type="button" id="cloud-check">Check connection</button>
+  </dialog>
+  <dialog id="cloud-voice-dialog" class="cloud-use-dialog cloud-voice-dialog" aria-labelledby="cloud-voice-title" aria-describedby="cloud-voice-notice">
+    <h2 id="cloud-voice-title">Speak your message</h2>
+    <p id="cloud-voice-notice">Your browser's speech service may process audio online. MindGuard does not save audio. Use made-up examples; review the text before sending.</p>
+    <div class="actions"><button type="button" class="primary" id="cloud-voice-confirm">Start speaking</button><button type="button" id="cloud-voice-cancel" autofocus>Cancel</button></div>
+  </dialog>
+</section>
+
+<section class="panel" data-panel="express" aria-labelledby="express-title">
+<section class="otter-home" aria-labelledby="otter-home-title"><div class="otter-home-copy"><p class="eyebrow">MINDGUARD OTTER</p><h1 id="otter-home-title">A little support.</h1><p>At your pace. No pressure to share.</p></div><div class="otter-home-portrait"><img src="otter.png" alt="Your MindGuard otter" width="1162" height="1354" fetchpriority="high"></div></section>
+<div class="section-head"><h2 id="express-title" tabindex="-1">What's on your mind?</h2></div>
+<div class="express-grid"><div class="card write-card">
+<label for="feeling-text">What would you like to share?</label><textarea id="feeling-text" rows="3" maxlength="1500" placeholder="Write a little, or choose an option below…" aria-describedby="text-privacy analysis-status"></textarea>
+<div class="mini-send-row"><p id="send-hint">Only share what you want.</p><button type="button" class="primary" id="analyze" aria-describedby="send-hint text-privacy">Send</button></div>
+<p class="status" id="analysis-status" role="status"></p>
+<p class="small" id="text-privacy">Use made-up details, without names or contacts. This writing stays in this page until you clear or refresh.</p>
+<details class="express-extras"><summary>Feelings, voice &amp; other options</summary><label for="situation">Choose a situation <small>Optional</small></label><select id="situation"><option value="">I'd like to use my own words</option><option value="Speaking in class">Speaking in class</option><option value="Answering a teacher's question">Answering a teacher's question</option><option value="Joining a group of friends">Joining a group of friends</option><option value="Being left out by classmates">Being left out by classmates</option><option value="Worrying about embarrassment or being laughed at">Worrying about embarrassment or being laughed at</option><option value="Worrying about comments on my appearance">Worrying about comments on my appearance</option><option value="Criticism from classmates">Criticism from classmates</option><option value="Online group chats">Online group chats</option><option value="Disagreements with friends">Disagreements with friends</option><option value="Family or school pressure">Family or school pressure</option></select>
+<div class="mg-breath-shortcut"><p>Need a moment before you keep sharing?</p><button type="button" id="open-breathing">Take a breath</button></div>
+<fieldset class="quick-feelings"><legend>Or choose a feeling</legend><div class="emotion-choices" id="quick-feelings"></div></fieldset>
+<details class="voice-options"><summary>I'd prefer to speak <span lang="en">Voice</span></summary><p>Your browser may send audio to its speech service for processing. MindGuard does not store recordings. You can type if voice input is unavailable.</p>
+<label for="voice-age">Your age</label><select id="voice-age"><option value="">Choose your age</option><option value="13">13</option><option value="14-15">14–15</option></select>
+<p class="small" id="guardian-note">At age 13, voice input requires guardian consent. This prototype has no way to verify that consent, so voice input is unavailable at 13. Please type or choose a feeling. At ages 14–15, voice input is optional.</p>
+<label class="check"><input type="checkbox" id="voice-consent">I understand that my browser's speech service may process my audio, and I choose to use voice input for this session.</label>
+<div class="actions"><button type="button" id="voice-start">Start speaking</button><button type="button" id="voice-stop" disabled>Stop</button></div></details>
+<p class="status" id="voice-status" role="status"></p>
+<div class="actions"><button type="button" class="quiet" id="clear">Clear this page</button><button type="button" data-view="otter" data-otter-tool="words">Find the words</button><button type="button" data-view="support">Human support</button><button type="button" data-view="privacy">Privacy</button></div></details>
+
+</div><aside class="express-side"><section class="mg-breath" id="take-a-breath" hidden aria-labelledby="mg-breath-title">
+  <div class="mg-breath-heading">
+    <p class="eyebrow">An optional pause</p>
+    <h3 id="mg-breath-title" tabindex="-1">Take a breath.</h3>
+    <p>You can pause your story here. Your words will stay where you left them.</p>
+  </div>
+  <div class="mg-breath-visual" aria-hidden="true">
+    <div class="mg-breath-halo"></div>
+    <div class="mg-breath-orb"></div>
+    <span class="mg-breath-visual-label">At your pace</span>
+  </div>
+  <p class="mg-breath-cue" id="mg-breath-cue" role="status" aria-live="polite" aria-atomic="true">Ready when you are.</p>
+  <p class="mg-breath-guidance" id="mg-breath-guidance">Follow the circle only if it feels comfortable. Breathe gently, without holding or forcing a deep breath.</p>
+  <div class="mg-breath-controls">
+    <button type="button" class="primary" id="mg-breath-start">Start a breathing pause</button>
+    <button type="button" id="mg-breath-pause" disabled>Pause</button>
+    <button type="button" id="mg-breath-stop" disabled>Stop</button>
+  </div>
+  <div class="mg-breath-music">
+    <button type="button" id="mg-breath-music" aria-pressed="false">Play gentle music</button>
+    <label for="mg-breath-volume">Music volume</label>
+    <input type="range" id="mg-breath-volume" min="0" max="100" value="28" step="1" aria-label="Music volume" aria-valuetext="28 percent">
+    <p class="mg-breath-music-status" id="mg-breath-music-status" role="status" aria-live="polite">Music is off. You choose whether to listen.</p>
+  </div>
+  <p class="mg-breath-comfort">If you feel uncomfortable or dizzy, stop and return to your normal breathing. You can skip this pause.</p>
+  <button type="button" class="text-button" id="mg-breath-return">Back to my words</button>
+</section>
+</aside>
+</div>
+
+<section class="card result" id="result" hidden aria-labelledby="result-title"><p class="eyebrow">First, check whether this fits</p><h3 id="result-title" tabindex="-1"></h3><p id="result-summary"></p><fieldset><legend>You can change these feelings</legend><div class="emotion-choices" id="emotion-choices"></div></fieldset><p class="small" id="classification-method"></p>
+<div class="one-question"><p id="follow-question"></p><div class="actions" id="understanding-controls"><button type="button" id="confirm-understanding">That feels close</button><button type="button" id="revise">I'd like to change it</button><button type="button" class="quiet" data-view="support">Skip and explore support</button></div><div id="follow-reply-controls" hidden><label for="follow-answer">Write here if you'd like to answer</label><textarea id="follow-answer" rows="2" maxlength="800"></textarea><div class="actions"><button type="button" id="follow-next">Confirm my answer</button><button type="button" class="quiet" id="follow-skip">Skip this question</button></div></div></div><p id="confirmation-status" class="status" role="status"></p>
+<div class="actions"><button type="button" id="read-prompt">Read this prompt aloud</button><button type="button" id="stop-reading" hidden>Stop reading</button><button type="button" id="talk-about-feelings">Talk with Otter</button><button type="button" class="primary" data-view="support">Prepare to ask someone for help</button></div></section>
+<section class="card risk" id="safety-signal" hidden><h3>Your safety comes first</h3><p id="safety-message"></p><p>No one is monitoring this page in real time. You can go to a trusted adult near you now.</p><button class="primary" type="button" data-view="safety">Find real-world help</button></section>
+</section>
+
+
+
+<section class="panel" data-panel="support" hidden aria-labelledby="support-title"><div class="card community-note"><p class="eyebrow">COMMUNITY & SUPPORT · BEYOND PRACTICE</p><h3>Take connection at your pace.</h3><p>You might explore a school club or a shared activity with a trusted adult. Community messaging and activity maps are not connected in this demo. The options below help you prepare to reach a real person.</p><button type="button" data-view="safety">Professional help & emergency resources</button></div><div class="section-head"><p class="eyebrow">Take your time with asking for help</p><h2 id="support-title" tabindex="-1">Who would you like to talk to first?</h2><p>You can learn about your options before deciding whether to reach out.</p><p id="support-recommendation" class="recommendation" hidden></p></div><div class="support-grid"><article class="card"><p class="eyebrow">Support at school</p><h3>A school counselor</h3><p>You can talk about class, friendships, or schoolwork. If someone is excluding or bullying you, they can help you think about staying safe.</p><button type="button" data-contact="school counselor">Prepare an opening message</button></article><article class="card"><p class="eyebrow">Professional assessment and support</p><h3>Professional support for ages 13–15</h3><p>Check the organization, professional qualifications, and experience helping teens. A qualified professional can work with you to understand whether treatment may help.</p><p class="small">Provider verification, real appointments, and online consultations are not connected.</p><button type="button" data-contact="youth mental health service">Prepare a support summary</button></article><article class="card"><p class="eyebrow">Someone you know</p><h3>A trusted adult</h3><p>This could be a family member, teacher, or another reliable adult who will listen. You can choose someone you feel safe with, or write first.</p><button type="button" data-contact="trusted adult">Write what I'd like to say</button></article></div>
+<section class="card contact-card" id="contact-card" hidden><h3 id="contact-title" tabindex="-1">Prepare a message</h3><label class="check"><input type="checkbox" id="include-transcript">Include the words I've reviewed and confirmed</label><label for="contact-text">You can edit this before sharing</label><textarea id="contact-text" rows="5" maxlength="2500"></textarea><div class="actions"><button type="button" class="primary" id="copy-contact">Copy this message</button><button type="button" id="select-contact">Select the text</button></div><p class="status" id="copy-status" role="status"></p><p class="small">You decide who receives it. MindGuard does not send messages for you or automatically notify parents.</p></section>
+<p class="support-boundary">Before a real service is connected, it must explain who can see your information, when a guardian may be involved, and what happens if there is a serious safety concern. This prototype has no private chats with adults or live counseling service.</p></section>
+
+<section class="panel" data-panel="privacy" hidden aria-labelledby="privacy-title"><div class="section-head"><p class="eyebrow">Understand first, then decide</p><h2 id="privacy-title" tabindex="-1">Where does your information go?</h2></div><div class="card prose"><!--wechat-privacy--><h3>Your words and choices</h3><p>Use fictional examples without names, school details or contact information. Writing and practice stay in this tab. Chat messages and recent conversation context are sent through this site’s backend to LongCat. There is no live reviewer inbox or automatic case submission.</p><h3>Social practice and conversation</h3><p>Otter can use an online language model in Chat. Messages are checked before and after generation; exercise position stays in this tab's memory until you clear, refresh or close it. Changing sections pauses an active conversation. English, Chinese and bilingual display modes do not change your draft.</p><h3>Voice input</h3><p>The browser microphone has its own age and consent controls. It is requested only after you choose voice input, check its box, and press "Start speaking." AI chat consent does not enable the microphone. Your browser may use an online speech service, whose data handling depends on the provider. MindGuard does not store recordings. Typing remains available.</p><h3>Human support and confidentiality</h3><p>No one monitors this prototype in real time. It does not automatically contact parents, your school, or professionals. A real service must first explain confidentiality and its limits. If there is a serious safety concern, professionals may need to take protective action under the law and their organization's procedures, and explain this to you when possible.</p><h3>Support controls</h3><p>The support number buttons are demonstrations. They do not place calls, send reports, alert emergency services or connect you to a person. For real help, use your own phone to dial the relevant number.</p><h3>Your choices</h3><p>You can type, skip questions, stop voice input, clear your words, or choose a trusted adult. You can edit a summary before you share it.</p><p class="small">The hosting provider may keep basic access logs. This page does not promise anonymity. Research, real consultations, and personal-data services still need the relevant reviews and permissions.</p><button type="button" class="primary" data-view="express">Back to sharing</button></div></section>
+
+<section class="panel" data-panel="safety" hidden aria-labelledby="safety-title">
+  <div class="section-head"><p class="eyebrow">COMMUNITY & SUPPORT · FINAL RESOURCES</p><h2 id="safety-title" tabindex="-1">Real-world support </h2><p>You can ask a safe, trusted adult to stay with you and help you choose where to turn.</p></div>
+  <div class="card support-demo-notice"><p class="eyebrow">COURSEWORK DEMO</p><h3>You stay in control.</h3><p>These buttons demonstrate the support flow. They do not call, submit a report, alert services or contact a person. MindGuard is not medical care, therapy or an emergency service.</p><p class="small">Numbers below are for mainland China. For real help, dial using your phone. Elsewhere, use local services.</p></div>
+  <div class="delivery-support-grid">
+    <article class="card support-number-card"><p class="support-number">12355</p><h3>Youth support service </h3><p>Psychological and legal consultation, growth guidance and rights support for young people. Local service hours and availability vary.</p><button type="button" data-demo-support="12355" aria-describedby="support-12355-demo">Demo: 12355 </button><p id="support-12355-demo" class="status support-demo-result" role="status" hidden></p><a class="small support-source" href="https://www.gqt.org.cn/xxgk/tngz_gfxwj/gfxwj/202406/t20240619_796325.htm" target="_blank" rel="noopener noreferrer">Official source</a></article>
+    <article class="card support-number-card"><p class="support-number">12356</p><h3>Psychological assistance </h3><p>Public psychological health information, consultation and emotional support. Local service hours and availability vary.</p><button type="button" data-demo-support="12356" aria-describedby="support-12356-demo">Demo: 12356 </button><p id="support-12356-demo" class="status support-demo-result" role="status" hidden></p><a class="small support-source" href="https://ncmhc.org.cn/channel/newsinfo/7902" target="_blank" rel="noopener noreferrer">Official source</a></article>
+    <article class="card support-number-card emergency"><p class="support-number">120</p><h3>Medical emergency </h3><p>For critical illness, serious injury or accident-related urgent medical rescue.</p><button type="button" data-demo-support="120" aria-describedby="support-120-demo">Demo: 120 </button><p id="support-120-demo" class="status support-demo-result" role="status" hidden></p><a class="small support-source" href="https://bjca.miit.gov.cn/zwgk/tzgg/art/2022/art_8d4eb93ee3424f30826c97ee400e8937.html" target="_blank" rel="noopener noreferrer">Official source</a></article>
+    <article class="card support-number-card emergency"><p class="support-number">110</p><h3>Police emergency </h3><p>For reporting crimes, public-security incidents and urgent police assistance.</p><button type="button" data-demo-support="110" aria-describedby="support-110-demo">Demo: 110 </button><p id="support-110-demo" class="status support-demo-result" role="status" hidden></p><a class="small support-source" href="https://bjca.miit.gov.cn/zwgk/tzgg/art/2022/art_8d4eb93ee3424f30826c97ee400e8937.html" target="_blank" rel="noopener noreferrer">Official source</a></article>
+  </div>
+  <div class="card"><h3>If there is immediate danger </h3><p>Move toward a safe adult if you can. Use your phone to contact 120 for an urgent medical emergency, or 110 when urgent police help is needed. Do not wait for a reply from this demo.</p><button type="button" data-view="support">Prepare a message asking for help </button></div>
+</section>
+</main>
+<footer><small>A support prototype · No live counseling</small><button type="button" class="text-button" data-view="privacy">Privacy</button><button type="button" class="text-button" data-view="otter">Otter tools</button></footer>
+<nav class="tabs" aria-label="Choose the support you need"><button type="button" data-view="express" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 3v-3a2 2 0 0 1-2-2V7a3 3 0 0 1 3-3Z"/><path d="M7 9h10M7 13h6"/></svg><span>Express</span></button><button type="button" data-view="companion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4V4Z"/><path d="M8 8h8M8 12h5"/></svg><span>Chat</span></button><button type="button" data-view="simulator"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h12v10H9l-5 4V4Z"/><path d="M16 8h4v12l-4-3h-5"/></svg><span>Practise</span></button><button type="button" data-view="support"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3 15 3 8.8A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 2.8C21 15 12 20 12 20Z"/></svg><span>Connect</span></button></nav>
+<aside class="music-dock" id="music-dock" aria-label="Background music">
+  <div class="music-dock-row"><div class="music-dock-copy"><p class="mini-music-heading">A little music</p><p id="mini-music-status" role="status">Soft piano, at your pace.</p></div><button type="button" id="mini-music-toggle" aria-pressed="false">Pause music</button><details class="global-music" id="global-music"><summary aria-label="Choose music and volume">Options</summary><section class="mini-music" aria-label="Music options"><label for="mini-music-track">Piano piece</label><select id="mini-music-track"><option value="audio/satie-gymnopedie.mp3">Satie · Gymnopédie No. 1</option><option value="audio/chopin-nocturne.mp3">Chopin · Nocturne Op. 9 No. 2</option></select>
+    <label for="mini-music-volume">Background music volume</label><input id="mini-music-volume" type="range" min="0" max="100" value="18" aria-valuetext="18 percent">
+    <p class="mini-music-credit">Satie performed by Robin Alciatore · Musopen (<a href="https://commons.wikimedia.org/wiki/File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg" target="_blank" rel="noopener noreferrer">public-domain recording</a>); Chopin performed by Peter Johnston · Musopen (<a href="https://commons.wikimedia.org/wiki/File:Chopin_Nocturne_No._2_in_E_Flat_Major,_Op._9.ogg" target="_blank" rel="noopener noreferrer">CC0 recording</a>).</p>
+</section></details></div>
+</aside>
+<details class="mg-package-settings" id="mg-package-settings"><summary>Install &amp; offline / 安装与离线</summary>
+<p id="mg-offline-status" role="status">Checking offline support… / 正在检查离线支持…</p>
+<p>Offline: pages, writing, grounding and saved music/videos. LongCat chat needs internet.<br>离线可用页面、书写、短暂停留及已保存的音视频；龙猫对话需要联网。</p>
+<div class="actions"><button type="button" id="mg-install" hidden>Install MindGuard / 安装</button><button type="button" id="mg-cache-media">Save music &amp; videos offline / 保存音视频</button></div>
+<p id="mg-media-status" role="status">Optional download: about 35 MB. / 可选下载：约 35 MB。</p>
+<form id="mg-access-form" hidden><label for="mg-access">Site access passphrase / 网站访问口令</label><input id="mg-access" type="password" autocomplete="off" maxlength="256"><button type="submit">Use for this tab / 在本标签页使用</button><p>Ask the site owner. This is not the LongCat API key. / 向网站所有者获取，不能填写龙猫 API 密钥。</p></form>
+<p>中英文朗读使用设备或浏览器语音。离线朗读需要已安装对应的本地语音。 / Chinese and English read-aloud uses device/browser voices; offline speech needs local voices.</p>
+<p id="mg-voice-info"></p>
+</details>
+</div>
+<script src="language-pairs.js"></script><script src="language.js"></script><script src="mini.js"></script><script src="emotion-engine.js"></script><script src="voice-controller.js"></script><script src="breathing.js"></script><script src="app.js"></script><script src="mini-music.js"></script><script src="simulator-engine.js"></script><script src="simulator.js"></script><script src="workbook-practice.js"></script><script src="chat-voice.js"></script><script src="prepared-safety.js"></script><script src="natural-scenarios.js"></script><script src="companion-cloud.js"></script><script src="otter-tools.js"></script><script src="otter-entry.js"></script><script src="otter-motion.js"></script><script src="delivery.js"></script>
+
+<script src="settle-video.js"></script>
+<script src="offline.js"></script></body></html>
+
+

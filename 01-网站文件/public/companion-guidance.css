@@ -1,0 +1,12 @@
+.companion-demo-guide{margin:14px 0 18px;padding:10px 15px;border:1px solid #d9dfcf;border-radius:15px;background:#fffdf8}
+.companion-demo-guide summary{min-height:44px;cursor:pointer;display:flex;align-items:center;font-size:14px;font-weight:700;color:#425d43}
+.companion-demo-guide p,.companion-demo-guide ol{font-size:14px;line-height:1.65;margin:10px 0}
+.companion-demo-guide ol{padding-left:22px}
+.companion-demo-guide li+li{margin-top:7px}
+.companion-guidance{margin:18px 0;padding-top:16px;border-top:1px solid #d9dfcf;min-width:0}
+.companion-guidance h3{font-size:16px;line-height:1.4;margin:0 0 7px;color:#3e5940}
+.companion-guidance p{font-size:14px;line-height:1.6;margin:0 0 11px;color:#626955}
+.companion-reply-examples{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;min-width:0}
+.companion-reply-examples button{font-size:14px;line-height:1.5;min-height:44px;padding:9px 12px;border-radius:13px;max-width:100%;white-space:normal;text-align:left;overflow-wrap:anywhere;background:#fffdf8}
+.companion-reply-examples .companion-guidance-action{background:#e8eddf;border-color:#bccbb2;font-weight:700;color:#3d5a40}
+#companion-guidance-next:empty{display:none}

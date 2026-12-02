@@ -1,0 +1,123 @@
+/* AI companion keeps the existing Otter conversation layout. */
+#cloud-view{min-width:0}
+#cloud-view .cloud-connection{padding:12px 14px;border-radius:12px;background:#edf1e5;font-size:14px;line-height:1.6;margin:12px 0}
+#cloud-view select{width:100%;max-width:100%}
+#cloud-view .cloud-context{margin:12px 0;padding:12px 14px;border:1px solid #d8dfcd;border-radius:13px;background:#f5f5ed}
+#cloud-view .cloud-context summary{min-height:44px;font-size:14px;cursor:pointer}
+#cloud-view .cloud-context label,#cloud-view .cloud-age-label{display:block;font-size:14px;font-weight:650;margin:12px 0 7px}
+#cloud-view .cloud-context label:first-of-type{margin-top:8px}
+#cloud-view .cloud-context .small{margin:10px 0 0}
+#cloud-view .cloud-session-note{background:#eef1e7;border-style:dashed}
+#cloud-view .cloud-session-note .companion-speaker{font-size:14px}
+#cloud-view .cloud-session-note p{font-size:14px;line-height:1.6}
+#cloud-view .companion-toolbar{position:static}
+#cloud-view #cloud-status{overflow-wrap:anywhere;min-height:1.6em}
+#cloud-view #cloud-status:empty{display:none}
+#cloud-view .check{align-items:flex-start}
+#cloud-view .check input{flex:none}
+.cloud-research-caption{font-size:14px;font-weight:750;line-height:1.5;letter-spacing:.025em;color:#4a6247;margin:0 0 18px}
+#cloud-view .cloud-rate-note{padding:11px 13px;background:#eef1e5;border:1px solid #d7decc;border-radius:12px;line-height:1.6;margin:0 0 14px}
+#cloud-view #cloud-provider-retention{font-size:16px;line-height:1.65}
+
+/* A small introduction, one conversation, and optional controls. */
+#companion .otter-companion-heading{grid-template-columns:48px minmax(0,1fr);gap:12px;padding:9px 12px;margin-bottom:7px;border-radius:17px}
+#companion .otter-companion-heading img{width:48px;height:54px}
+#companion .otter-companion-heading h2{font-size:24px;margin:4px 0 0}
+#companion .otter-companion-heading .eyebrow{font-size:10px}
+.cloud-research-caption{font-size:11px;line-height:1.5;margin:0 0 9px}
+#cloud-view .card{padding:15px}
+#cloud-consent-card h3{font-size:19px;margin-bottom:8px}
+#cloud-consent-card p{font-size:14px;line-height:1.5;margin-bottom:10px}
+#cloud-view #cloud-provider-retention{font-size:14px;line-height:1.5}
+#cloud-view .cloud-connection{padding:7px 10px;margin:8px 0}
+#cloud-view .cloud-age-label{margin-top:10px}
+#cloud-view .check{font-size:14px;line-height:1.5;margin:12px 0}
+.cloud-more,.cloud-options{margin:9px 0 0;border-top:1px solid #dce1d1;min-width:0}
+.cloud-more>summary,.cloud-options>summary{padding-block:11px;min-height:44px;font-size:14px;cursor:pointer;color:#4e6a50}
+#cloud-view .cloud-options .cloud-context{margin:0 0 10px;padding:8px 10px}
+#cloud-view .cloud-rate-note{padding:6px 9px;margin:0 0 8px;font-size:12px;line-height:1.4}
+#cloud-view .companion-toolbar{align-items:center;margin-bottom:8px;flex-wrap:nowrap}
+#cloud-view .companion-toolbar .demo-tag{font-size:12px;padding:4px 7px}
+#cloud-view .companion-toolbar button{font-size:12px;padding-inline:7px}
+#cloud-view .companion-session-actions{flex-wrap:nowrap}
+#cloud-view .companion-thread{padding:8px;--bubble-width:96%}
+#cloud-view .companion-reply{width:100%;max-width:100%;padding:7px 10px}
+#cloud-view #cloud-status{font-size:12px;line-height:1.45;margin:7px 0 0;min-height:0}
+#cloud-view .cloud-options .otter-view-shortcuts{margin-top:10px}
+#cloud-view .cloud-options .companion-voice>summary{min-height:44px;padding-block:10px;font-size:14px;cursor:pointer}
+body.chat-view:has(#cloud-view[data-session="active"]) #mini-core>footer{display:none}
+body.chat-view:has(#cloud-view[data-session="active"]) #mini-core{height:100dvh;min-height:0;overflow:hidden;padding-bottom:calc(var(--mg-music-height,76px) + 82px)}
+body.chat-view:has(#cloud-view[data-session="active"]) main{height:calc(100% - var(--mg-header-height,70px));padding-block:10px;min-height:0}
+body.chat-view:has(#cloud-view[data-session="active"]) #companion{height:100%;min-height:0;display:flex;flex-direction:column}
+#cloud-view[data-session="active"]{display:flex;flex:1;min-height:0}
+#cloud-view[data-session="active"] #cloud-chat{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden;padding:10px}
+#cloud-view[data-session="active"] .companion-thread{display:flex;flex-direction:column;flex:1;min-height:0}
+#cloud-view[data-session="active"] .companion-messages{flex:1;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain}
+#cloud-view[data-session="active"] .companion-reply{flex-shrink:0}
+#cloud-view[data-session="active"] .cloud-options{flex-shrink:0}
+#cloud-view[data-session="active"] .cloud-options[open]{flex:0 1 50%;overflow-y:auto;overscroll-behavior:contain}
+#cloud-view[data-session="active"] #cloud-safety:not([hidden]){max-height:40%;overflow:auto;flex-shrink:1}
+@media(max-height:700px){#companion .otter-companion-heading img{height:42px}#companion .otter-companion-heading{padding-block:5px}#cloud-view[data-session="active"] .companion-reply label{font-size:12px}}
+
+/* Detailed use information belongs in the bottom sheet, not above the chat. */
+#cloud-consent-card{padding:10px 0 0;margin:10px 0 0;border-top:1px solid #dce1d1}
+#cloud-consent-card .cloud-brief{font-size:13px;line-height:1.5;margin:0 0 8px}
+#cloud-consent-card .check{margin:8px 0;font-size:13px;line-height:1.5}
+#cloud-consent-card #cloud-start{font-size:14px;padding:8px 15px;min-height:44px}
+.cloud-connection-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0}
+.cloud-connection-row[hidden]{display:none!important}
+#cloud-view .cloud-connection-row .cloud-connection{padding:0;margin:7px 0;background:none;font-size:12px;line-height:1.45}
+#cloud-retry{font-size:12px;flex-shrink:0;padding:6px 0}
+.cloud-chat-tools{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-shrink:0;border-top:1px solid #dce1d1;margin-top:8px;min-height:44px}
+#cloud-view .cloud-chat-tools .cloud-options{margin:0;border:0;flex:1;min-width:0}
+#cloud-view .cloud-chat-tools .cloud-options>summary{font-size:13px;padding-block:11px}
+#cloud-open-use{font-size:13px;min-height:44px;padding:8px 0;background:none;border:0;border-radius:0;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;flex-shrink:0}
+#cloud-view[data-session="active"] .cloud-chat-tools:has(.cloud-options[open]){flex:0 1 45%;overflow:auto}
+#cloud-view[data-session="active"] .cloud-chat-tools .cloud-options[open]{overflow:visible}
+.cloud-use-dialog{width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 48px);padding:20px;border:1px solid #b6c5ad;border-radius:20px;background:#fffdf8;color:#344334;overflow:auto;box-shadow:0 18px 60px #283b2d33}
+.cloud-use-dialog::backdrop{background:#25332870}
+.cloud-dialog-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}
+.cloud-dialog-heading h2{font-size:24px;line-height:1.3;margin:0}
+.cloud-dialog-heading button{min-height:44px;padding:8px 12px;font-size:14px}
+.cloud-use-dialog p,.cloud-use-dialog a,.cloud-use-dialog summary{font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.cloud-use-dialog #cloud-provider-policy{display:inline-block;min-height:32px}
+.cloud-use-dialog #cloud-provider-policy[hidden]{display:none}
+.cloud-use-dialog .cloud-rate-note{padding:10px;background:#edf1e5;border-radius:10px}
+.cloud-use-dialog #cloud-check{font-size:14px;margin-top:10px}
+
+/* Voice is a draft input method, beside the existing Send action. */
+#cloud-view .companion-entry{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:end;gap:8px}
+#cloud-view .companion-entry textarea{width:100%;min-width:0}
+#cloud-view .companion-entry button{min-height:44px;white-space:nowrap}
+#cloud-view #cloud-mic{padding:9px 12px;font-size:14px;background:#fffdf8;border:1px solid #a8b9a0;border-radius:24px;color:#37583c}
+#cloud-view #cloud-mic[aria-pressed="true"]{background:#e5edde;border-color:#4e6a50}
+#cloud-view .cloud-voice-status{font-size:12px;line-height:1.4;margin:6px 0 0;overflow-wrap:anywhere}
+#cloud-view .cloud-voice-status[hidden]{display:none}
+.cloud-voice-dialog h2{font-size:22px;margin:0 0 10px}
+.cloud-voice-dialog .actions{gap:10px;flex-wrap:wrap;margin-top:16px}
+.cloud-voice-dialog .actions button{font-size:14px;min-height:44px}
+@media(max-width:380px){#cloud-view .companion-entry{gap:5px}#cloud-view #cloud-mic{padding-inline:10px}#cloud-view #cloud-send{padding-inline:13px;font-size:15px}}
+.cloud-reply-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.cloud-reply-heading label{margin:0}
+#cloud-demo-next{font-size:13px;min-height:32px;padding:4px 0;flex-shrink:0}
+#cloud-demo-next[hidden],#cloud-demo-note[hidden]{display:none}
+#cloud-view .cloud-demo-note{font-size:13px;line-height:1.45;margin:0 0 8px;color:#526650;flex-shrink:0}
+#cloud-view[data-engine="prepared"] .cloud-context{display:none}
+
+/* The same chat surface accommodates natural Chinese and bilingual controls. */
+#cloud-view[data-engine="local"] .companion-toolbar{flex-wrap:wrap;gap:8px}
+#cloud-view[data-engine="local"] .companion-toolbar button{font-size:14px;min-height:44px}
+#cloud-view[data-engine="local"] .companion-session-actions{gap:8px;flex-wrap:wrap}
+#cloud-view[data-engine="local"] .cloud-demo-note{font-size:14px;line-height:1.6}
+#cloud-view[data-engine="local"] #cloud-input{font-size:16px;line-height:1.6}
+#cloud-view[data-engine="local"] .companion-message p{font-size:16px;line-height:1.75;overflow-wrap:anywhere}
+#cloud-view[data-engine="local"] #cloud-status{font-size:14px;line-height:1.5}
+@media(max-width:480px){
+  #cloud-view[data-engine="local"] .companion-entry{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  #cloud-view[data-engine="local"] #cloud-input{grid-column:1 / -1;min-height:52px;max-height:90px;width:100%}
+  #cloud-view[data-engine="local"] #cloud-mic{justify-self:start;grid-column:1;font-size:14px;min-height:44px}
+  #cloud-view[data-engine="local"] #cloud-send{grid-column:2;font-size:16px;min-height:44px;padding-inline:20px}
+  #cloud-view[data-engine="local"] .companion-toolbar{gap:4px}
+  #cloud-view[data-engine="local"] .companion-toolbar button{padding-inline:8px}
+  #companion:has(#cloud-view[data-engine="local"][data-session="active"]) .cloud-research-caption{display:none}
+}

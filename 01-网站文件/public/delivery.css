@@ -1,0 +1,13 @@
+/* Final coursework support resources, using the established cream / sage palette. */
+.support-zh{display:block;font-family:inherit;font-size:1rem;font-weight:500;line-height:1.6;margin-top:6px;letter-spacing:0}
+.delivery-support-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:20px 0}
+.support-demo-notice{background:#e8eddf;border:1px solid #cbd7bf}
+.support-number-card{margin:0;min-width:0;overflow-wrap:anywhere}
+.support-number-card .support-number{font:600 2.3rem/1.2 Georgia,serif;color:#4e6a50;letter-spacing:.02em;margin:0 0 14px}
+.support-number-card h3{line-height:1.35}
+.support-number-card p{font-size:1rem;line-height:1.65}
+.support-number-card button{min-height:44px;margin-top:4px}
+.support-source{display:block;line-height:1.6;margin-top:16px;overflow-wrap:anywhere}
+.support-demo-result{padding:12px;border-radius:12px;background:#edf1e6;color:#3e5944}
+.support-number-card.emergency .support-number{color:#814733}
+@media(min-width:680px){.delivery-support-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -1,0 +1,18 @@
+/* The piano stays below the app navigation; options open upwards. */
+:root{--mg-music-height:76px}
+#mini-core{padding-bottom:calc(var(--mg-music-height) + 108px)}
+#mini-core>.tabs{bottom:var(--mg-music-height);padding-bottom:10px;min-height:72px}
+.music-dock{position:fixed;z-index:12;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,700px);padding:8px 16px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #d8dfcd;background:#edf0e4f7;box-shadow:0 -3px 14px #43543a0a;backdrop-filter:blur(16px)}
+.music-dock-row{display:flex;align-items:center;gap:10px;min-height:44px}
+.music-dock-copy{min-width:0;flex:1}
+.music-dock .mini-music-heading{font-size:12px;margin:0 0 2px;font-weight:750;letter-spacing:.025em}
+.music-dock #mini-music-status{font-size:12px;line-height:1.4;overflow-wrap:anywhere;max-width:42ch}
+.music-dock #mini-music-toggle{min-width:98px;min-height:44px;padding:8px 11px;font-size:13px}
+.music-dock .global-music{position:relative;flex:0 0 auto;margin:0}
+.music-dock .global-music>summary{font-size:12px;min-width:44px;min-height:44px;padding:8px;color:#405841}
+.music-dock .global-music>summary span{display:inline}
+.music-dock .global-music .mini-music{position:absolute;top:auto;bottom:calc(100% + 14px);right:0;left:auto;width:min(360px,calc(100vw - 32px));max-height:55svh;overflow:auto;margin:0;padding:14px 16px;background:#f5f6ed;box-shadow:0 -7px 28px #24302724;overscroll-behavior:contain}
+.music-dock .mini-music label,.music-dock .mini-music-credit{font-size:13px;line-height:1.5}
+.music-dock .mini-music select{width:100%;max-width:100%;font-size:14px}
+.music-dock .mini-music input{width:100%;min-height:44px;accent-color:#4e6a50}
+@media(max-width:380px){.music-dock{padding-inline:10px}.music-dock-row{gap:6px}.music-dock #mini-music-toggle{min-width:88px;font-size:12px;padding-inline:8px}.music-dock .global-music>summary{padding-inline:5px}.music-dock .global-music .mini-music{width:calc(100vw - 20px);right:0}.music-dock #mini-music-status{font-size:11px}}
