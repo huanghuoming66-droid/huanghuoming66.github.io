@@ -1,10 +1,11 @@
 /* Offline assets only. Conversation requests, text and passphrases are never cached. */
 'use strict';
-const BUILD = 'c8f392d1f1a9c1c7';
+const BUILD = '5cf9019dff0d7f75';
+const MEDIA_BUILD = '40b90757241bf24e';
 const SCOPE = self.registration.scope;
 const PREFIX = 'mindguard:' + encodeURIComponent(SCOPE) + ':';
 const SHELL = PREFIX + BUILD + ':shell';
-const MEDIA = PREFIX + BUILD + ':media';
+const MEDIA = PREFIX + MEDIA_BUILD + ':media';
 const localURL = name => new URL(name, SCOPE).href;
 const manifestURL = localURL('precache.json');
 let manifestPromise;
@@ -16,7 +17,7 @@ function safePath(value) {
     !/^[a-z][a-z0-9+.-]*:/i.test(value) && !/^api(?:\/|$)/i.test(value);
 }
 function validateManifest(data) {
-  if (!data || data.version !== BUILD || !Array.isArray(data.assets) || !Array.isArray(data.media) ||
+  if (!data || data.version !== BUILD || data.mediaVersion !== MEDIA_BUILD || !Array.isArray(data.assets) || !Array.isArray(data.media) ||
       !data.assets.every(safePath) || !data.media.every(item => safePath(item.path) && Number.isSafeInteger(item.bytes) && item.bytes > 0 && /^[a-f0-9]{64}$/.test(item.sha256))) {
     throw new Error('Invalid offline asset manifest.');
   }
@@ -45,9 +46,45 @@ self.addEventListener('install', event => event.waitUntil((async () => {
   }
   await self.skipWaiting();
 })()));
+async function verifiedMedia(response,item) {
+  if (!response || response.status !== 200) return null;
+  try {
+    const buffer=await response.arrayBuffer();
+    if(buffer.byteLength!==item.bytes)return null;
+    const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buffer)),byte=>byte.toString(16).padStart(2,'0')).join('');
+    if(digest!==item.sha256)return null;
+    const headers=new Headers(response.headers);
+    headers.delete('Content-Encoding');headers.set('Content-Length',String(buffer.byteLength));
+    headers.set('Accept-Ranges','bytes');headers.set('X-MindGuard-Media-SHA256',item.sha256);
+    return new Response(buffer,{status:200,headers});
+  }catch{return null;}
+}
+async function preserveSavedMedia(oldKeys) {
+  if(!oldKeys.length)return true;
+  const data=await manifest(),target=await caches.open(MEDIA);
+  let copied=true;
+  for(const item of data.media){
+    const url=localURL(item.path);
+    if(await target.match(url))continue;
+    // Older packages put videos in media/. Recover only known same-scope paths.
+    const candidates=[url];
+    if(/^[^/]+\.mp4$/i.test(item.path))candidates.push(localURL('media/'+item.path));
+    let valid;
+    for(const key of oldKeys){
+      const old=await caches.open(key);
+      for(const candidate of candidates){valid=await verifiedMedia(await old.match(candidate),item);if(valid)break;}
+      if(valid)break;
+    }
+    if(valid){try{await target.put(url,valid);}catch{copied=false;}}
+  }
+  return copied;
+}
 self.addEventListener('activate', event => event.waitUntil((async () => {
-  for (const key of await caches.keys()) {
-    if (key.startsWith(PREFIX) && key !== SHELL && key !== MEDIA) await caches.delete(key);
+  const keys=await caches.keys(),oldMedia=keys.filter(key=>key.startsWith(PREFIX)&&key.endsWith(':media')&&key!==MEDIA);
+  let mediaPreserved=false;
+  try{mediaPreserved=await preserveSavedMedia(oldMedia);}catch{}
+  for (const key of keys) {
+    if (key.startsWith(PREFIX) && key !== SHELL && key !== MEDIA && (!key.endsWith(':media')||mediaPreserved)) await caches.delete(key);
   }
   await self.clients.claim();
 })()));
@@ -93,7 +130,7 @@ async function localAsset(request, url) {
     if (request.method === 'HEAD') return new Response(null,{status:cached.status,headers:cached.headers});
     return cached;
   }
-  // Media is downloaded into Cache Storage only after the explicit save button.
+  // New media is never downloaded into Cache Storage automatically.
   try { return await fetch(request); }
   catch { return new Response('This file is not saved offline. / 此文件尚未保存到离线缓存。',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}}); }
 }
@@ -133,12 +170,9 @@ async function saveMedia(port) {
       }
       const response = await fetch(url,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(120000)});
       if (!response.ok || response.status !== 200 || !/^(?:audio|video)\//i.test(response.headers.get('Content-Type')||'')) throw new Error('A media file could not be downloaded.');
-      const buffer = await response.arrayBuffer();
-      const digest = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buffer)),byte=>byte.toString(16).padStart(2,'0')).join('');
-      if (buffer.byteLength !== item.bytes || digest !== item.sha256) throw new Error('A media file failed verification.');
-      const headers = new Headers(response.headers);
-      headers.delete('Content-Encoding'); headers.set('Content-Length',String(buffer.byteLength)); headers.set('Accept-Ranges','bytes');
-      await cache.put(url,new Response(buffer,{status:200,headers}));
+      const checked=await verifiedMedia(response,item);
+      if(!checked)throw new Error('A media file failed verification.');
+      await cache.put(url,checked);
       completed++; bytes += item.bytes;
       port.postMessage({type:'media-progress',completed,total:data.media.length,bytes});
     }

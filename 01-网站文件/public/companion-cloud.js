@@ -8,7 +8,7 @@
   const badge=byId('companion-engine-badge');
   if (!Object.values(ui).every(Boolean)) return;
   let providerName='', transport='server', cooldownSeconds=0, cooldownUntil=0, cooldownTimer=null, ready=false, configBusy=false, busy=false, paused=false, disposed=false;
-  let token=null, version=0, request=null, blockPractice=false, priority=1, lastSource='', messages=[];
+  let token=null, version=0, request=null, blockPractice=false, priority=1, lastSource='', messages=[], pauseKind=null;
   let pendingTicket=null;
   let utterance=null, releaseMusic=null, speechVersion=0;
   let speechQueue=[], speechText='';
@@ -45,7 +45,7 @@
   const modelModes = new Set(['support','listen','roleplay']);
 
   function onCompanion() { return location.hash==='#companion' && !document.hidden; }
-  const pendingMessage='LongCat is unavailable. Check internet, backend configuration or the site passphrase below. / 龙猫暂不可用，请检查网络、后台配置或下方网站口令。';
+  const pendingMessage='The chat connection is not ready yet. Choose Retry connection. / 对话连接尚未就绪，请点击重试连接。';
   function secondsBounded(value) { const n=Number(value);return Number.isFinite(n) && n>0 ? Math.min(86400,Math.ceil(n)) : 0; }
   function stopCooldownTimer() { if(cooldownTimer!==null)clearTimeout(cooldownTimer);cooldownTimer=null; }
   function renderRate() {
@@ -89,7 +89,9 @@
     ui['provider-policy'].hidden=!ready;
     if(ready)ui['provider-policy'].setAttribute('href',policy);
     ui['consent-card'].hidden=Boolean(token);
-    ui.input.placeholder=!ready ? pendingMessage : !token ? 'Read the notice and start a conversation first.' : 'Write in English or Chinese…';
+    // Connection errors belong in the status row, never in an editable message draft.
+    ui.input.placeholder=i18n?.text('Write in English or Chinese…','可以用中文或英文输入…')||'Write in English or Chinese…';
+    ui.input.setAttribute('translate','no');
     ui.start.disabled=disposed || !ready || busy || Boolean(token) || !ui.consent.checked;
     ui.consent.disabled=busy;ui.check.disabled=configBusy || busy;
     ui.retry.hidden=ready && !ui.connection.textContent.trim();ui.retry.disabled=configBusy || busy;
@@ -128,6 +130,7 @@
   }
   function errorText(error) {
     if(error.name==='AbortError')return 'This request was paused. No late reply will be added.';
+    if(error.code==='ORIGIN_NOT_ALLOWED')return 'The website address does not match the backend configuration. The site owner needs to update it. / 网站地址与后台配置不一致，需要网站所有者更新配置。';
     if(error.code==='researcher_age_required' || error.code==='guardian_verification_unavailable')return 'This model connection is unavailable for ages 13–15. You can still explore support options.';
     if(error.code==='ACCESS_REQUIRED')return 'Enter the site passphrase under Install & offline. / 请在安装与离线中输入网站口令。';
     if(error.status===401 || error.status===410)return 'This online session has ended. Clear and exit, then start a new conversation.';
@@ -154,7 +157,7 @@
   function clear({keepalive=false}={}) {
     voice?.reset();
     if(ui['use-dialog'].open)ui['use-dialog'].close();
-    const oldToken=token;abortRequest();stopAudio();stopCooldownTimer();cooldownUntil=0;token=null;paused=false;blockPractice=false;priority=1;lastSource='';messages=[];
+    const oldToken=token;abortRequest();stopAudio();stopCooldownTimer();cooldownUntil=0;token=null;paused=false;pauseKind=null;blockPractice=false;priority=1;lastSource='';messages=[];
     ui.messages.replaceChildren();ui.input.value='';ui.consent.checked=false;ui['audio-consent'].checked=false;ui.mode.value='support';
     ui['audio-status'].textContent='Read aloud is off.';ui.status.textContent='This online conversation has been cleared.';
     ui.connection.textContent=ready?'':pendingMessage;
@@ -162,8 +165,8 @@
   }
   async function checkConnection() {
     if(disposed || configBusy || busy)return;
-    configBusy=true;ui.connection.textContent='Checking connection…';render();
-    const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),10000);
+    configBusy=true;ui.connection.textContent='Connecting… The service may take a moment to wake up. / 正在连接，服务唤醒可能需要一点时间。';render();
+    const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),60000);
     try {
       const data=await api('config',undefined,controller.signal);if(disposed)return;
       ready=data.ready===true && data.provider==='LongCat' && (!data.accessRequired||Boolean(window.MindGuardAccessToken));
@@ -175,7 +178,13 @@
       ui.connection.textContent=ready
         ? ''
         : pendingMessage;
-    }catch{ready=false;providerName='';transport='server';cooldownSeconds=0;ui.connection.textContent=pendingMessage;}
+    }catch{
+      // A failed status refresh is not proof that an established conversation stopped working.
+      if(!ready){providerName='';transport='server';cooldownSeconds=0;}
+      ui.connection.textContent=ready
+        ? 'Could not refresh connection status. You can try sending again. / 暂时无法刷新连接状态，可以尝试继续发送。'
+        : 'Could not check the connection. Choose Retry connection. / 暂时无法检查连接，请点击重试连接。';
+    }
     finally{clearTimeout(timer);configBusy=false;render();}
   }
   async function start() {
@@ -186,7 +195,7 @@
       const data=await api('session',{audience:'ages13-15',consent:true,fictional:true,language:'en'},controller.signal);
       if(disposed || ownVersion!==version || !onCompanion()){clearServer(data.sessionToken);return;}
       if(typeof data.sessionToken!=='string' || !data.sessionToken || data.ready!==true){clearServer(data.sessionToken);throw new Error('not_ready');}
-      token=data.sessionToken;paused=false;ui.connection.textContent='';showWelcome();
+      token=data.sessionToken;paused=false;pauseKind=null;ui.connection.textContent='';showWelcome();
       ui.status.textContent='Ready for your message. You can pause or clear this conversation.';render();ui.input.focus();
     }catch(error){if(ownVersion===version && !disposed)ui.connection.textContent=errorText(error);}
     finally{clearTimeout(timer);if(ownVersion===version){busy=false;request=null;render();}}
@@ -211,6 +220,7 @@
       if(typeof data.reply!=='string' || !data.reply.trim() || ![expectedSource,'safety'].includes(data.source))throw new Error('invalid_reply');
       lastSource=data.source;blockPractice=data.safety?.blockPractice===true;priority=Number(data.safety?.workflowPriority)||1;
       if(blockPractice && ['roleplay'].includes(ui.mode.value))ui.mode.value='support';
+      ready=true;providerName='LongCat';ui.connection.textContent='';
       append('assistant',data.reply,{source:data.source});ui.input.value='';
       if(data.source==='hf-llama-demo')beginCooldown(secondsBounded(data.cooldownSeconds)||cooldownSeconds);
       ui.status.textContent=data.source==='safety'?'Independent safety guidance · ordinary practice is paused. This page cannot assess safety or contact anyone.':'AI reply received. You can correct it, change direction, or stop.';
@@ -222,7 +232,7 @@
     if(disposed || onCompanion())return;
     voice?.cancel();
     const pending=busy;abortRequest();stopAudio();
-    if(token){paused=true;ui.status.textContent='Paused while you were away. Resume only when you choose.';}
+    if(token){if(!paused)pauseKind='navigation';paused=true;ui.status.textContent='Paused while you were away. Resume only when you choose.';}
     else if(pending)ui.connection.textContent='Opening was cancelled when you left. Review the notice and start again when ready.';
     render();
   }
@@ -277,6 +287,8 @@
     if(disposed || busy || !onCompanion() || !roles.has(role) || typeof scenarioId!=='string' || !/^(?:0[1-9]|[12][0-9]|30)$/.test(scenarioId) || typeof label!=='string' || label.length>100 || typeof openingDraft!=='string' || openingDraft.length>400)return false;
     if(blockPractice || priority>1){ui.status.textContent='Practice is paused. Real-world support comes first.';return false;}
     voice?.cancel();
+    // Opening a practice is an explicit return to Chat. Resume navigation pauses only.
+    if(token&&paused&&pauseKind==='navigation'){paused=false;pauseKind=null;}
     ui.mode.value='roleplay';ui.role.value=role;ui.scenario.value=scenarioId;
     const kept=Boolean(ui.input.value.trim());if(!kept && openingDraft.trim())ui.input.value=openingDraft.trim();
     ui.status.textContent='Practice selected'+(label.trim()?': '+label.trim():'')+'. '+(paused?'Choose Resume chat, then Send when ready.':token?'Choose Send when you are ready.':'Read the privacy notice and choose Start, then Send when ready.')+(kept?' Your existing draft was kept.':' Nothing is sent automatically.');
@@ -288,7 +300,7 @@
   ui['use-dialog'].addEventListener('close',()=>ui['open-use'].focus());
   ui.check.addEventListener('click',checkConnection);ui.retry.addEventListener('click',checkConnection);ui.start.addEventListener('click',start);ui.form.addEventListener('submit',send);
   ui.consent.addEventListener('change',render);ui['audio-consent'].addEventListener('change',stopAudio);
-  ui.pause.addEventListener('click',()=>{if(!token)return;voice?.cancel();abortRequest();stopAudio();paused=!paused;ui.status.textContent=paused?'Conversation paused. Your draft stays here.':'Conversation resumed. Nothing is sent until you choose Send.';render();});
+  ui.pause.addEventListener('click',()=>{if(!token)return;voice?.cancel();abortRequest();stopAudio();paused=!paused;pauseKind=paused?'manual':null;ui.status.textContent=paused?'Conversation paused. Your draft stays here.':'Conversation resumed. Nothing is sent until you choose Send.';render();});
   ui.clear.addEventListener('click',()=>{clear();ui.consent.focus();});
   ui.play.addEventListener('click',readLatest);ui['stop-audio'].addEventListener('click',()=>{stopAudio();ui['audio-status'].textContent='Read aloud stopped.';});
   ui.mode.addEventListener('change',()=>{voice?.cancel();if(!modelModes.has(ui.mode.value))ui.mode.value='support';if(blockPractice && ['roleplay'].includes(ui.mode.value))ui.mode.value='support';ui.status.textContent='Chat style changed. Your next message stays in this conversation.';stopAudio();render();});
@@ -301,6 +313,8 @@
   voice=window.mountMindGuardChatVoice?.({input:ui.input,button:ui.mic,status:ui['voice-status'],dialog:ui['voice-dialog'],confirm:ui['voice-confirm'],cancel:ui['voice-cancel'],canStart:()=>!disposed&&ready&&Boolean(token)&&!paused&&!busy&&onCompanion(),beforeStart:()=>{stopAudio();window.MindGuardMascot?.stop?.();},onState:render,onDraft:render});
   window.addEventListener('mindguard:access',()=>{clear();checkConnection();});
   window.addEventListener('online',checkConnection);
+  document.addEventListener('mindguard:languagechange',render);
   ui.consent.checked=false;ui['audio-consent'].checked=false;ui.input.value='';showWelcome();render();checkConnection();
 })();
+
 
